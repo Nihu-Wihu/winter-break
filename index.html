@@ -3,2120 +3,293 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Winter Break Study Hub — Simple Daily Workspace</title>
+  <title>Winter Break Study Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            oat: '#FAF6F0',
-            cream: '#FFFDF9',
-            parchment: '#F3ECE1',
-            mocha: '#E4D7C8',
-            espresso: '#2C1E16',
-            cocoa: '#6E5849',
-            terracotta: '#C47447',
-            terracottaDark: '#A85D34',
-            matcha: '#5E8268',
-            matchaTint: '#EBF2ED',
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background-color: #FAF6F0;
       color: #2C1E16;
     }
-    h1, h2, h3 {
-      font-family: 'Fraunces', Georgia, serif;
-    }
-    .cafe-card {
-      background-color: #FFFDF9;
-      border: 1px solid #E4D7C8;
-      box-shadow: 0 4px 16px -4px rgba(44, 30, 22, 0.06);
-    }
-    #print-sheet {
-      display: none;
-    }
-    @media print {
-      body { background: #FFFFFF !important; color: #000000 !important; }
-      #screen-app { display: none !important; }
-      #print-sheet {
-        display: block !important;
-        padding: 0.4in;
-        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-      }
-      .print-box {
-        border: 1.5px solid #222;
-        border-radius: 8px;
-        padding: 12px;
-        margin-bottom: 14px;
-        page-break-inside: avoid;
-      }
-      .print-grid {
-        height: 1.7in;
-        margin-top: 8px;
-        border-top: 1px dashed #999;
-        background-image:
-          linear-gradient(to right, #e5e7eb 1px, transparent 1px),
-          linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
-        background-size: 18px 18px;
-      }
-    }
+    h1, h2 { font-family: 'Fraunces', Georgia, serif; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-terracotta/20">
+<body class="min-h-screen px-4 py-8">
+  <div class="max-w-2xl mx-auto space-y-5">
 
-  <div id="screen-app" class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
-
-    <!-- ===================================================================== -->
-    <!-- COMPACT HEADER + 1-ROW CAFE POMODORO TIMER                            -->
-    <!-- ===================================================================== -->
-    <header class="cafe-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-terracotta text-cream flex items-center justify-center shrink-0 shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-6v2m4-2v2m4-2v2"/>
-          </svg>
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-bold text-espresso">Winter Break Study Hub</h1>
-            <span id="overall-progress-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-matchaTint text-matcha border border-matcha/30">
-              0 / 30 Blocks Done
-            </span>
-          </div>
-          <p class="text-xs text-cocoa">Mon, Dec 21, 2026 – Mon, Jan 4, 2027 • Cafe Pomodoro Workspace</p>
-        </div>
+    <!-- Header & Simple Timer -->
+    <header class="bg-[#FFFDF9] border border-[#E4D7C8] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div>
+        <h1 class="text-xl font-bold text-[#2C1E16]">Winter Break Study Hub</h1>
+        <p id="progress-text" class="text-xs text-[#6E5849]">0 / 30 blocks done</p>
       </div>
-
-      <!-- Simple 1-Row Pomodoro Timer -->
-      <div class="flex flex-wrap items-center gap-2 bg-parchment px-3 py-2 rounded-xl border border-mocha">
-        <div class="flex rounded-lg bg-cream p-0.5 border border-mocha text-xs font-bold">
-          <button type="button" id="pomo-mode-focus" onclick="setPomoMode('focus')" class="px-2 py-1 rounded-md bg-terracotta text-cream transition-colors">
-            25m/5m
-          </button>
-          <button type="button" id="pomo-mode-deep" onclick="setPomoMode('deep')" class="px-2 py-1 rounded-md text-cocoa hover:text-espresso transition-colors">
-            50m/10m
-          </button>
-          <button type="button" id="pomo-mode-loop" onclick="setPomoMode('loop')" class="px-2 py-1 rounded-md text-cocoa hover:text-espresso transition-colors">
-            75m Loop
-          </button>
-          <button type="button" id="pomo-mode-break" onclick="setPomoMode('break')" class="px-2 py-1 rounded-md text-cocoa hover:text-espresso transition-colors">
-            Break
-          </button>
-        </div>
-        <span id="pomo-display" class="font-mono text-lg font-extrabold text-espresso px-1.5">25:00</span>
-        <button type="button" id="pomo-toggle-btn" onclick="togglePomo()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-espresso hover:bg-cocoa text-cream transition-colors">
-          Start
-        </button>
-        <button type="button" onclick="resetPomo()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cream hover:bg-mocha/60 text-espresso border border-mocha transition-colors">
-          Reset
-        </button>
-        <button type="button" id="ambient-toggle-btn" onclick="toggleCafeAmbient()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cream hover:bg-mocha/60 text-cocoa border border-mocha transition-colors" title="Toggle soft cafe rain/hum">
-          Audio: Off
-        </button>
+      <div class="flex items-center gap-2 bg-[#F3ECE1] px-3 py-1.5 rounded-xl border border-[#E4D7C8]">
+        <span id="timer-display" class="font-mono text-sm font-bold text-[#2C1E16]">25:00</span>
+        <button onclick="toggleTimer()" id="timer-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#2C1E16] text-[#FFFDF9]">Start</button>
+        <button onclick="resetTimer()" class="px-2 py-1 rounded-lg text-xs font-bold bg-[#FFFDF9] border border-[#E4D7C8] text-[#6E5849]">Reset</button>
       </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- ROCK-SOLID TOP DAY SWITCHER                                           -->
-    <!-- ===================================================================== -->
-    <section class="cafe-card rounded-2xl p-4 sm:p-5 space-y-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span id="date-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-parchment text-terracottaDark border border-mocha">
-            Starts Mon, Dec 21 • Viewing Day 1
-          </span>
-          <span id="milestone-pill" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-matchaTint text-matcha border border-matcha/35"></span>
-        </div>
-        <button type="button" onclick="jumpToToday()" class="px-3 py-1 rounded-lg text-xs font-bold bg-parchment hover:bg-mocha/70 text-espresso border border-mocha transition-colors">
-          Jump to Today
-        </button>
-      </div>
+    <!-- Day Switcher -->
+    <div class="flex items-center gap-2">
+      <button id="prev-btn" onclick="changeDay(-1)" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] border border-[#E4D7C8] hover:bg-[#F3ECE1] disabled:opacity-40">←</button>
+      <select id="day-select" onchange="selectDay(Number(this.value))" class="flex-1 px-3 py-2 rounded-xl text-sm font-semibold bg-[#FFFDF9] border border-[#E4D7C8] focus:outline-none focus:border-[#C47447]"></select>
+      <button id="next-btn" onclick="changeDay(1)" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#FFFDF9] border border-[#E4D7C8] hover:bg-[#F3ECE1] disabled:opacity-40">→</button>
+    </div>
 
-      <!-- Prev / Select Dropdown / Next Controls -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-        <button type="button" id="btn-prev-day" onclick="changeDayBy(-1)" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-parchment hover:bg-mocha/70 text-espresso border border-mocha disabled:opacity-40 transition-colors shrink-0">
-          ← Prev Day
-        </button>
-
-        <select id="day-dropdown" onchange="selectDay(Number(this.value))" aria-label="Select Study Day" class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream text-espresso border-2 border-terracotta/60 focus:outline-none focus:border-terracotta cursor-pointer">
-        </select>
-
-        <button type="button" id="btn-next-day" onclick="changeDayBy(1)" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-parchment hover:bg-mocha/70 text-espresso border border-mocha disabled:opacity-40 transition-colors shrink-0">
-          Next Day →
-        </button>
-      </div>
-
-      <!-- 15 Clickable Day Pills (D1 - D15) -->
-      <div id="day-pills-row" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-[repeat(15,minmax(0,1fr))] gap-1.5 pt-1"></div>
-
-      <!-- Collapsible Remaining Prep Expert SAT Syllabus & FAQ Drawer -->
-      <div class="pt-2 border-t border-mocha/70">
-        <button type="button" id="toggle-syllabus-btn" onclick="toggleSatSyllabusDrawer()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-bold bg-oat hover:bg-parchment text-espresso border border-mocha transition-colors">
-          <span>Remaining Prep Expert Digital SAT Syllabus (Assignments 3–13) &amp; Homework FAQ</span>
-          <span id="syllabus-drawer-chevron" class="text-terracottaDark">Show ▼</span>
-        </button>
-        <div id="sat-syllabus-drawer" class="hidden mt-3 rounded-2xl p-4 bg-oat border border-mocha space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-cream border border-mocha space-y-1">
-              <div class="font-bold text-terracottaDark">Homework FAQ — Best Questions &amp; Linear PDFs</div>
-              <p class="text-cocoa leading-relaxed">Practice uses official College Board <strong>Linear, Nonadaptive PDFs</strong> so you can apply Prep Expert strategies directly to creator-written SAT items.</p>
-            </div>
-            <div class="p-3 rounded-xl bg-cream border border-mocha space-y-1">
-              <div class="font-bold text-matcha">Homework FAQ — Scratch Paper &amp; Pacing</div>
-              <p class="text-cocoa leading-relaxed"><strong>No need to print PDFs:</strong> view them on your screen and work on scratch paper like test day. Homework modules are <strong>untimed for accuracy</strong>; full-length Digital SAT Practice Tests 1–6 are <strong>timed</strong>.</p>
-            </div>
-          </div>
-          <div id="full-13-syllabus-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 1: TODAY'S STUDY ORDER & MORNING/EVENING SCHEDULE             -->
-    <!-- ===================================================================== -->
-    <section class="cafe-card rounded-2xl p-5 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-mocha/70">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Section 1 • Daily Flow &amp; Tasks</span>
-          <h2 id="day-main-heading" class="text-xl sm:text-2xl font-bold text-espresso">Day 1 — Mon, Dec 21</h2>
-        </div>
-        <span id="day-done-badge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-parchment text-cocoa border border-mocha">
-          0 / 2 Blocks Done
-        </span>
-      </div>
-
-      <!-- 5-Step Horizontal Study Order Checklist -->
-      <div class="rounded-xl p-3 bg-oat border border-mocha space-y-2">
-        <div class="text-xs font-bold text-espresso">What to do in order (click each step as you finish):</div>
-        <div id="study-steps-bar" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
-      </div>
-
-      <!-- Side-by-Side Morning & Evening Task Cards -->
-      <div id="tasks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 2: WATCH & READ (DIRECT LINKS + OPTIONAL INLINE EMBED)        -->
-    <!-- ===================================================================== -->
-    <section class="cafe-card rounded-2xl p-5 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Section 2 • Video &amp; Lesson Page</span>
-          <h2 id="watch-read-heading" class="text-lg sm:text-xl font-bold text-espresso">Watch &amp; Read for Today's Topic</h2>
-        </div>
-
-        <button type="button" id="toggle-embed-btn" onclick="toggleInlineEmbed()" class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-cream shadow-xs transition-colors">
-          Show Video &amp; Lesson Page Here
-        </button>
-      </div>
-
-      <!-- Prominent Direct Link Buttons -->
-      <div id="resource-links-row" class="flex flex-wrap items-center gap-2.5"></div>
-
-      <!-- Collapsible Side-by-Side YouTube + Matched Lesson Preview -->
-      <div id="inline-embed-panel" class="hidden pt-3 border-t border-mocha grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs font-bold text-espresso">
-            <span id="embed-video-label">Lesson Video</span>
-            <a id="embed-video-ext" href="#" target="_blank" rel="noopener noreferrer" class="text-terracottaDark hover:underline">Open YouTube ↗</a>
-          </div>
-          <div class="aspect-video w-full rounded-xl overflow-hidden border border-mocha bg-espresso">
-            <iframe id="embed-video-iframe" src="" title="Study Video" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs font-bold text-espresso">
-            <span id="embed-page-label">Matched Reference Page</span>
-            <a id="embed-page-ext" href="#" target="_blank" rel="noopener noreferrer" class="text-matcha hover:underline">Open Full Page ↗</a>
-          </div>
-          <div class="h-64 sm:h-[268px] w-full rounded-xl overflow-hidden border border-mocha bg-cream">
-            <iframe id="embed-page-iframe" src="" title="Reference Lesson Page" class="w-full h-full bg-white" loading="lazy"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 3: PRACTICE PROBLEMS, REVIEW GUIDES & MINI-TESTS              -->
-    <!-- ===================================================================== -->
-    <section class="cafe-card rounded-2xl p-5 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-mocha/70">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Section 3 • No-Calculator Practice</span>
-          <h2 id="practice-heading" class="text-lg sm:text-xl font-bold text-espresso">Today's Teacher-Level Practice</h2>
-        </div>
-
-        <button type="button" onclick="printDayWorksheet()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-parchment hover:bg-mocha/70 text-espresso border border-mocha transition-colors flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-terracottaDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-          </svg>
-          Print / Save Day Worksheet (PDF)
-        </button>
-      </div>
-
-      <!-- Optional Day-Before Unit Review Guide Banner (Days 3, 8, 10) -->
-      <div id="unit-guide-box" class="hidden"></div>
-
-      <!-- Practice Questions or End-of-Unit Mini-Test List -->
-      <div id="questions-container" class="space-y-4"></div>
-
-      <!-- Targeted AP Classroom & Video Rewatch Box (Auto-shows when a question is missed) -->
-      <div id="rewatch-callout-box" class="hidden rounded-2xl p-4 bg-terracotta/12 border-2 border-terracotta/40 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-terracottaDark">Targeted AP Classroom &amp; Video Rewatch</span>
-          <button type="button" onclick="clearMissedForDay()" class="text-xs font-bold text-cocoa hover:text-espresso underline">Dismiss</button>
-        </div>
-        <p class="text-xs text-espresso">Because you missed or flagged a question today, watch these exact clips before moving on:</p>
-        <div id="rewatch-items-list" class="space-y-2 pt-1"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 4: QUICK HANDWRITTEN WORK / PHOTO CHECK BOX                   -->
-    <!-- ===================================================================== -->
-    <section class="cafe-card rounded-2xl p-5 space-y-4">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Section 4 • Self-Check Your Notebook</span>
-        <h2 class="text-lg sm:text-xl font-bold text-espresso">Handwritten Work &amp; Notes Photo Check</h2>
-        <p class="text-xs text-cocoa mt-0.5">Upload a phone photo of your written steps or press <kbd class="px-1.5 py-0.5 rounded bg-parchment border border-mocha font-mono text-[11px]">Ctrl+V</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-parchment border border-mocha font-mono text-[11px]">Cmd+V</kbd> to paste a screenshot and compare it against the rubric below.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-        <div class="md:col-span-6 space-y-2">
-          <label for="work-photo-input" id="photo-dropzone" class="block cursor-pointer rounded-2xl border-2 border-dashed border-mocha hover:border-terracotta bg-oat p-5 text-center transition-colors">
-            <div id="photo-placeholder" class="space-y-1.5">
-              <div class="text-xs font-bold text-espresso">Click to Upload Photo or Paste Screenshot (Ctrl+V)</div>
-              <div class="text-[11px] text-cocoa">Supports phone camera photos, PNG, JPG, and screenshots</div>
-            </div>
-            <img id="photo-preview-img" src="" alt="Uploaded handwritten work" class="hidden max-h-64 mx-auto rounded-xl border border-mocha object-contain">
-            <input type="file" id="work-photo-input" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)">
-          </label>
-          <div id="photo-controls" class="hidden flex items-center justify-between text-xs">
-            <span id="photo-filename" class="font-mono text-cocoa truncate max-w-[220px]">work.png</span>
-            <button type="button" onclick="removeUploadedPhoto()" class="font-bold text-terracottaDark hover:underline">Remove Photo</button>
-          </div>
-        </div>
-
-        <div class="md:col-span-6 rounded-2xl p-4 bg-parchment/70 border border-mocha space-y-2.5">
-          <div class="text-xs font-bold text-espresso">Dublin Jerome Self-Grade Checklist:</div>
-          <label class="flex items-start gap-2 text-xs text-espresso cursor-pointer">
-            <input type="checkbox" class="mt-0.5 accent-[#5E8268]">
-            <span><strong>Symbolic First:</strong> Did I write the base formula and isolate the variable before plugging in numbers?</span>
-          </label>
-          <label class="flex items-start gap-2 text-xs text-espresso cursor-pointer">
-            <input type="checkbox" class="mt-0.5 accent-[#5E8268]">
-            <span><strong>Signs &amp; Domains:</strong> Did I define +CCW for torque/rotation or check principal ranges for arcsin/arccos?</span>
-          </label>
-          <label class="flex items-start gap-2 text-xs text-espresso cursor-pointer">
-            <input type="checkbox" class="mt-0.5 accent-[#5E8268]">
-            <span><strong>Exact Units / Radicals:</strong> Are my Pre-Calc answers in simplified π/radical form and Physics units labeled?</span>
-          </label>
-          <div class="pt-1">
-            <button type="button" onclick="revealAllSolutions()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-matcha hover:bg-matcha/90 text-cream transition-colors">
-              Reveal All Step-by-Step Solutions Above to Compare
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Main Day Card -->
+    <main id="day-card" class="space-y-4"></main>
 
   </div>
 
-  <!-- Printable Worksheet Container -->
-  <div id="print-sheet"></div>
-
   <script>
-    // =========================================================================
-    // 1. 5-STEP STUDY ORDER & REVIEW GUIDES DATA
-    // =========================================================================
-    const STUDY_ORDER_STEPS = [
-      "1. Skim Lesson",
-      "2. Watch Video",
-      "3. 1-Page Notes",
-      "4. Practice",
-      "5. Check & Rewatch"
-    ];
+    const SINDEL = "https://www.mrsindelmath.com/ap-precalculus";
 
-    const REVIEW_GUIDES = {
-      phys5: {
-        title: "AP Physics 1 — Unit 5 Day-Before Review Guide (Rotational Kinematics & Dynamics)",
-        bullets: [
-          "Big 3 Rotational Kinematics: ω = ω₀ + αt  |  Δθ = ω₀t + ½αt²  |  ω² = ω₀² + 2αΔθ  (Linear links: Δx = rΔθ, v = rω, a_tan = rα, a_c = rω²).",
-          "Torque & Equilibrium: τ = rF sinθ (+CCW, −CW). For static beams, place your pivot at an unknown reaction force so its lever arm is zero.",
-          "Rotational Inertia & Newton's 2nd Law: I = Σm_i r_i² and Στ_net = Iα. Remember: for a massive pulley (I > 0), tensions on each side are NOT equal.",
-          "Jerome Exam Trap: Always check whether the given force angle is measured from the rod (use sinθ) or from the normal/wall (use cosθ)."
-        ]
-      },
-      phys6: {
-        title: "AP Physics 1 — Unit 6 Day-Before Review Guide (Rotational Energy & Angular Momentum)",
-        bullets: [
-          "Rolling Without Slipping: v_cm = Rω and K_total = ½mv_cm² + ½I_cm ω². Static friction does ZERO work during pure rolling.",
-          "Rolling Race Justification: A solid sphere (I = 2/5 MR²) beats a hoop (I = MR²) because a smaller fraction of U_g goes into rotational KE, leaving more for translational speed v.",
-          "Angular Momentum: L = Iω (rigid) or L = r⊥mv (point particle). Conserved (L_i = L_f) whenever external net torque Στ_ext = 0.",
-          "Jerome Exam Trap: When a skater pulls arms inward (Στ_ext = 0), L stays constant while K_rot = L²/(2I) INCREASES due to internal muscle work."
-        ]
-      },
-      precalc3: {
-        title: "AP Pre-Calculus — Unit 3 Day-Before Review Guide (Trig Functions, Identities & Polar)",
-        bullets: [
-          "Sinusoidal Graphing: y = a sin(b(x − c)) + d → Period = 2π/|b| (or π/|b| for tan). Always factor out b before reading horizontal shift c!",
-          "Core Identities: sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ, sin(2θ) = 2sinθcosθ, cos(2θ) = cos²θ − sin²θ.",
-          "Inverse Trig Ranges: arcsin(x) ∈ [−π/2, π/2], arccos(x) ∈ [0, π], arctan(x) ∈ (−π/2, π/2). Evaluate composite functions inside-out.",
-          "Polar Coordinates: x = r cosθ, y = r sinθ, r² = x² + y². A negative radius (−r, θ) reflects 180° across the origin."
-        ]
-      }
-    };
-
-    // =========================================================================
-    // 1B. REMAINING PREP EXPERT DIGITAL SAT SYLLABUS REFERENCE (ASSIGNMENTS 3–13)
-    // =========================================================================
-    const PREP_EXPERT_13_ASSIGNMENTS = [
+    const DAYS = [
       {
-        num: 3,
-        due: "Homework Due Before Class 3",
-        scheduled: "Day 1 (Mon, Dec 21) & Day 2 (Tue, Dec 22)",
-        items: [
-          "Read SAT Course Books: Introduction Book (Page 101–End)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 1 - Reading & Writing Module 1 (Page 2–14)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 2 + Vocab Quiz 2",
-          "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 1",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 1, date: "Mon, Dec 21", label: "SAT Class 3 (Pt 1) • Pre-Calc 3.4–3.6",
+        amTitle: "SAT Homework (Class 3, Pt 1)",
+        amTasks: ["Introduction Book (p. 101–End)", "Linear Test 1 R&W Mod 1 (p. 2–14)", "Vocab Quiz 2 + Hard Math Quiz"],
+        pmTitle: "AP Pre-Calc 3.4–3.6: Sin & Cos Graphs",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Graph sine and cosine functions", url: "https://www.ixl.com/math/precalculus/graph-sine-and-cosine-functions" },
+          { label: "Find properties of sine functions", url: "https://www.ixl.com/math/precalculus/find-properties-of-sine-functions" }
         ]
       },
       {
-        num: 4,
-        due: "Homework Due Before Class 4",
-        scheduled: "Day 3 (Wed, Dec 23)",
-        items: [
-          "Read SAT Course Books: Writing Book (Page 1–50)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 1 - Math Module 2 (Page 40–48)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 3 + Vocab Quiz 3",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 2, date: "Tue, Dec 22", label: "SAT Test 1 • Pre-Calc 3.7–3.8",
+        amTitle: "Digital SAT Practice Test 1 (Timed)",
+        amTasks: ["Complete full timed Practice Test 1", "Review missed questions"],
+        pmTitle: "AP Pre-Calc 3.7–3.8: Modeling & Tangent",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Write equations of sine functions", url: "https://www.ixl.com/math/precalculus/write-equations-of-sine-functions-from-graphs" },
+          { label: "Graph tangent functions", url: "https://www.ixl.com/math/precalculus/graph-tangent-functions" }
         ]
       },
       {
-        num: 5,
-        due: "Homework Due Before Class 5",
-        scheduled: "Day 4 (Thu, Dec 24) & Day 5 (Fri, Dec 25)",
-        items: [
-          "Read SAT Course Books: Writing Book (Page 51–100)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 1 - Reading & Writing Module 2 (Page 16–28)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 4 + Vocab Quiz 4",
-          "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 2",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 3, date: "Wed, Dec 23", label: "SAT Class 4 • Physics Unit 5",
+        amTitle: "SAT Homework (Class 4)",
+        amTasks: ["Writing Book (p. 1–50)", "Linear Test 1 Math Mod 2 (p. 40–48)", "Vocab Quiz 3 + Hard Math Quiz"],
+        pmTitle: "AP Physics 1 — Unit 5 Review (Rotation & Torque)",
+        pmLink: { label: "OpenStax Rotational Motion", url: "https://openstax.org/books/college-physics-2e/pages/10-introduction-to-rotation-angle-and-angular-velocity" },
+        ixl: [
+          { label: "Convert between radians and degrees", url: "https://www.ixl.com/math/precalculus/convert-between-radians-and-degrees" }
         ]
       },
       {
-        num: 6,
-        due: "Homework Due Before Class 6",
-        scheduled: "Day 6 (Sat, Dec 26)",
-        items: [
-          "Read SAT Course Books: Writing Book (Page 101–End)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Math Module 1 (Page 30–38)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 5 + Vocab Quiz 5",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 4, date: "Thu, Dec 24", label: "SAT Class 5 (Pt 1) • Pre-Calc 3.9–3.10",
+        amTitle: "SAT Homework (Class 5, Pt 1)",
+        amTasks: ["Writing Book (p. 51–100)", "Linear Test 1 R&W Mod 2 (p. 16–28)", "Vocab Quiz 4 + Hard Math Quiz"],
+        pmTitle: "AP Pre-Calc 3.9–3.10: Inverse Trig & Equations",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Inverses of sin, cos, and tan: radians", url: "https://www.ixl.com/math/precalculus/inverses-of-sin-cos-and-tan-radians" },
+          { label: "Solve trigonometric equations", url: "https://www.ixl.com/math/precalculus/solve-trigonometric-equations" }
         ]
       },
       {
-        num: 7,
-        due: "Homework Due Before Class 7",
-        scheduled: "Day 7 (Sun, Dec 27) & Day 8 (Mon, Dec 28)",
-        items: [
-          "Read SAT Course Books: Reading Book (Page 1–50)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Reading & Writing Module 1 (Page 2–14)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 6 + Vocab Quiz 6",
-          "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 3",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 5, date: "Fri, Dec 25", label: "SAT Test 2 • Pre-Calc 3.11",
+        amTitle: "Digital SAT Practice Test 2 (Timed)",
+        amTasks: ["Complete full timed Practice Test 2", "Log weak areas"],
+        pmTitle: "AP Pre-Calc 3.11: Sec, Csc & Cot",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Find trig ratios using right triangles", url: "https://www.ixl.com/math/precalculus/find-trigonometric-ratios-using-right-triangles" }
         ]
       },
       {
-        num: 8,
-        due: "Homework Due Before Class 8",
-        scheduled: "Day 9 (Tue, Dec 29)",
-        items: [
-          "Read SAT Course Books: Reading Book (Page 51–100)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Math Module 2 (Page 40–47)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 7 + Vocab Quiz 7",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 6, date: "Sat, Dec 26", label: "SAT Class 6 • Pre-Calc 3.12",
+        amTitle: "SAT Homework (Class 6)",
+        amTasks: ["Writing Book (p. 101–End)", "Linear Test 2 Math Mod 1 (p. 30–38)", "Vocab Quiz 5 + Hard Math Quiz"],
+        pmTitle: "AP Pre-Calc 3.12: Trig Identities",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Trigonometric identities I", url: "https://www.ixl.com/math/precalculus/trigonometric-identities-i" },
+          { label: "Trigonometric identities II", url: "https://www.ixl.com/math/precalculus/trigonometric-identities-ii" }
         ]
       },
       {
-        num: 9,
-        due: "Homework Due Before Class 9",
-        scheduled: "Day 10 (Wed, Dec 30) & Day 11 (Thu, Dec 31)",
-        items: [
-          "Read SAT Course Books: Reading Book (Page 101–150)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Reading & Writing Module 2 (Page 16–29)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 8 + Vocab Quiz 8",
-          "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 4",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 7, date: "Sun, Dec 27", label: "SAT Class 7 (Pt 1) • Pre-Calc 3.13",
+        amTitle: "SAT Homework (Class 7, Pt 1)",
+        amTasks: ["Reading Book (p. 1–50)", "Linear Test 2 R&W Mod 1 (p. 2–14)", "Vocab Quiz 6 + Hard Math Quiz"],
+        pmTitle: "AP Pre-Calc 3.13–3.14: Polar Coordinates",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Convert rectangular & polar coordinates", url: "https://www.ixl.com/math/precalculus/convert-between-rectangular-and-polar-coordinates" },
+          { label: "Graph polar equations", url: "https://www.ixl.com/math/precalculus/graph-polar-equations" }
         ]
       },
       {
-        num: 10,
-        due: "Homework Due Before Class 10",
-        scheduled: "Day 12 (Fri, Jan 1)",
-        items: [
-          "Read SAT Course Books: Reading Book (Page 151–End)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Math Module 1 (Page 32–38)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 9 + Vocab Quiz 9",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 8, date: "Mon, Dec 28", label: "SAT Test 3 • Physics Unit 6",
+        amTitle: "Digital SAT Practice Test 3 (Timed)",
+        amTasks: ["Complete full timed Practice Test 3", "Review missed items"],
+        pmTitle: "AP Physics 1 — Unit 6 Review (Energy & Angular Momentum)",
+        pmLink: { label: "OpenStax Angular Momentum", url: "https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation" },
+        ixl: []
+      },
+      {
+        day: 9, date: "Tue, Dec 29", label: "SAT Class 8 • Pre-Calc 3.14–3.15",
+        amTitle: "SAT Homework (Class 8)",
+        amTasks: ["Reading Book (p. 51–100)", "Linear Test 2 Math Mod 2 (p. 40–47)", "Vocab Quiz 7 + Hard Math Quiz"],
+        pmTitle: "AP Pre-Calc 3.14–3.15: Polar Rates of Change",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Match polar equations and graphs", url: "https://www.ixl.com/math/precalculus/match-polar-equations-and-graphs" }
         ]
       },
       {
-        num: 11,
-        due: "Homework Due Before Class 11",
-        scheduled: "Day 13 (Sat, Jan 2)",
-        items: [
-          "Read SAT Course Books: Math Book (Page 1–50)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Reading & Writing Module 1 (Page 2–15)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 10 + Vocab Quiz 10",
-          "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 5",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 10, date: "Wed, Dec 30", label: "SAT Class 9 (Pt 1) • Unit 3 Review",
+        amTitle: "SAT Homework (Class 9, Pt 1)",
+        amTasks: ["Reading Book (p. 101–150)", "Linear Test 2 R&W Mod 2 (p. 16–29)", "Vocab Quiz 8 + Hard Math Quiz"],
+        pmTitle: "AP Pre-Calc — Full Unit 3 Review",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Find trig ratios using the unit circle", url: "https://www.ixl.com/math/precalculus/find-trigonometric-ratios-using-the-unit-circle" },
+          { label: "Graph sine and cosine functions", url: "https://www.ixl.com/math/precalculus/graph-sine-and-cosine-functions" }
         ]
       },
       {
-        num: 12,
-        due: "Homework Due Before Class 12",
-        scheduled: "Day 14 (Sun, Jan 3)",
-        items: [
-          "Read SAT Course Books: Math Book (Page 51–100)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Math Module 2 (Page 40–47)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 11 + Vocab Quiz 11",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 11, date: "Thu, Dec 31", label: "SAT Test 4 • Mixed Pre-Calc",
+        amTitle: "Digital SAT Practice Test 4 (Timed)",
+        amTasks: ["Complete full timed Practice Test 4", "Review missed items"],
+        pmTitle: "Targeted IXL Unit 3 Practice",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Solve trigonometric equations", url: "https://www.ixl.com/math/precalculus/solve-trigonometric-equations" }
         ]
       },
       {
-        num: 13,
-        due: "Homework Due Within 4 Days After Class 12",
-        scheduled: "Day 15 (Mon, Jan 4)",
-        items: [
-          "Read SAT Course Books: Math Book (Page 101–End)",
-          "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Reading & Writing Module 2 (Page 16–28)",
-          "Complete Vocab Quiz: Memorize Vocabulary List 12 + Vocab Quiz 12",
-          "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 6",
-          "Complete Hard Math Quiz: Hard Math Quiz"
+        day: 12, date: "Fri, Jan 1", label: "SAT Class 10 • Pre-Calc Identities",
+        amTitle: "SAT Homework (Class 10)",
+        amTasks: ["Reading Book (p. 151–End)", "Linear Test 3 Math Mod 1 (p. 32–38)", "Vocab Quiz 9 + Hard Math Quiz"],
+        pmTitle: "Quick Trig Identity Drill",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Trigonometric identities I", url: "https://www.ixl.com/math/precalculus/trigonometric-identities-i" }
         ]
+      },
+      {
+        day: 13, date: "Sat, Jan 2", label: "SAT Class 11 + Test 5 • Polar Drill",
+        amTitle: "SAT Homework (Class 11) + Practice Test 5",
+        amTasks: ["Math Book (p. 1–50)", "Linear Test 3 R&W Mod 1 (p. 2–15)", "Vocab Quiz 10 + Hard Math Quiz", "Digital SAT Practice Test 5 (Timed)"],
+        pmTitle: "Polar Coordinates Refresher",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "Convert rectangular & polar coordinates", url: "https://www.ixl.com/math/precalculus/convert-between-rectangular-and-polar-coordinates" }
+        ]
+      },
+      {
+        day: 14, date: "Sun, Jan 3", label: "SAT Class 12 • Final Polish",
+        amTitle: "SAT Homework (Class 12)",
+        amTasks: ["Math Book (p. 51–100)", "Linear Test 3 Math Mod 2 (p. 40–47)", "Vocab Quiz 11 + Hard Math Quiz"],
+        pmTitle: "Final Unit 3 Polish",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: [
+          { label: "IXL Precalculus Hub", url: "https://www.ixl.com/math/precalculus" }
+        ]
+      },
+      {
+        day: 15, date: "Mon, Jan 4", label: "SAT Assignment 13 • Wrap-Up",
+        amTitle: "Assignment 13 (Final Homework)",
+        amTasks: ["Math Book (p. 101–End)", "Linear Test 3 R&W Mod 2 (p. 16–28)", "Vocab Quiz 12 + Hard Math Quiz", "Digital SAT Practice Test 6 (Timed)"],
+        pmTitle: "Rest & Reset",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        ixl: []
       }
     ];
 
-    // =========================================================================
-    // 2. COMPLETE 15-DAY SCHEDULE (MON DEC 21, 2026 – MON JAN 4, 2027)
-    // =========================================================================
-    const DAYS_DATA = [
-      {
-        day: 1,
-        iso: "2026-12-21",
-        dateLabel: "Mon, Dec 21",
-        shortLabel: "SAT Class 3 (Part 1) & AP Pre-Calc (3.4–3.6): Graphing Sin & Cos",
-        topicHeading: "AP Pre-Calculus (3.4–3.6): Graphing Sin & Cos Transformations",
-        am: {
-          id: "d3-am",
-          title: "Homework Due Before Class 3 (Part 1)",
-          desc: "Finish the Introduction Book, complete untimed Linear Test 1 R&W Module 1, and take Vocab Quiz 2 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Introduction Book (Pages 101–End)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 1 - Reading & Writing Module 1 (Pages 2–14)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 2 + Vocab Quiz 2",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d3-pm",
-          tag: "AP Pre-Calc • 3.4–3.6",
-          title: "Graphing Sin & Cos Transformations",
-          desc: "Find amplitude, period (2π/b), midline, and factored phase shifts; sketch 2 periods by hand."
-        },
-        video: {
-          label: "The Algebros: 3.4 Sine & Cosine Graphs",
-          embedUrl: "https://www.youtube-nocookie.com/embed/sLC7OXuiLv8?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=sLC7OXuiLv8"
-        },
-        page: {
-          label: "FlippedMath AP Pre-Calc Unit 3A Notes (PDF)",
-          embedUrl: "https://precalculus.flippedmath.com/uploads/1/1/3/0/11305589/appc_unit_3a_ca.pdf",
-          extUrl: "https://precalculus.flippedmath.com/uploads/1/1/3/0/11305589/appc_unit_3a_ca.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Pre-Calculus Topic 3.4–3.6: Sinusoidal Function Transformations",
-          ytLabel: "The Algebros — 3.4 Sine and Cosine Function Graphs",
-          ytUrl: "https://www.youtube.com/watch?v=sLC7OXuiLv8"
-        },
-        questions: [
-          {
-            id: "d3-q1",
-            prompt: "State the exact period (in terms of π) of y = -4 cos(3x - π) + 2.",
-            answers: ["2pi/3", "2π/3"],
-            displayAnswer: "2π/3",
-            solution: "Period = 2π / |b| = 2π / 3."
-          },
-          {
-            id: "d3-q2",
-            prompt: "A Ferris wheel of diameter 40 m boards riders at its lowest point 3 m above ground. What is the midline height d (in meters)?",
-            answers: ["23", "23 m"],
-            displayAnswer: "23 m",
-            solution: "Min = 3 m, Max = 43 m → Midline d = (3 + 43)/2 = 23 m."
-          },
-          {
-            id: "d3-q3",
-            prompt: "What is the horizontal phase shift of f(x) = 5 sin(2x - π/2) - 1? (e.g., 'pi/4 right')",
-            answers: ["pi/4 right", "π/4 right", "pi/4"],
-            displayAnswer: "π/4 right",
-            solution: "Factor out 2: 5 sin(2(x - π/4)) - 1 → shifts π/4 units right."
+    let state = JSON.parse(localStorage.getItem("study_hub_clean_v1") || '{"day":1,"done":{}}');
+    let timerSec = 25 * 60, timerId = null;
+
+    function save() { localStorage.setItem("study_hub_clean_v1", JSON.stringify(state)); }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-btn");
+      if (timerId) {
+        clearInterval(timerId); timerId = null; btn.textContent = "Start";
+      } else {
+        btn.textContent = "Pause";
+        timerId = setInterval(() => {
+          if (timerSec > 0) {
+            timerSec--;
+            const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+            const s = String(timerSec % 60).padStart(2, "0");
+            document.getElementById("timer-display").textContent = `${m}:${s}`;
+          } else {
+            clearInterval(timerId); timerId = null; btn.textContent = "Start";
+            alert("Time's up!");
           }
-        ]
-      },
-      {
-        day: 2,
-        iso: "2026-12-22",
-        dateLabel: "Tue, Dec 22",
-        shortLabel: "SAT Practice Test 1 (Timed) & AP Physics 1 (5.3): Torque",
-        topicHeading: "AP Physics 1 (5.3): Torque & Rotational Equilibrium",
-        am: {
-          id: "d4-am",
-          title: "Homework Due Before Class 3 (Part 2) — Full-Length Exam",
-          desc: "Take your first full-length adaptive Digital SAT Practice Test under strict timed conditions.",
-          subtasks: [
-            "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 1"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d4-pm",
-          tag: "AP Physics 1 • 5.3",
-          title: "Torque & Rotational Equilibrium",
-          desc: "Watch Beth & Beth on Torque & Equilibrium and solve multi-force beam problems symbolically."
-        },
-        video: {
-          label: "Physics with Beth & Beth: Torque Concepts & Example Problem",
-          embedUrl: "https://www.youtube-nocookie.com/embed/GgoP7gjHVSk?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=GgoP7gjHVSk"
-        },
-        page: {
-          label: "APlusPhysics: Honors Torque",
-          embedUrl: "https://www.aplusphysics.com/courses/honors/rotation/honors_torque.html",
-          extUrl: "https://www.aplusphysics.com/courses/honors/rotation/honors_torque.html"
-        },
-        rewatch: {
-          apTopic: "AP Physics 1 Topic 5.3 & 5.6: Torque & Rotational Equilibrium",
-          ytLabel: "Physics with Beth & Beth — Torque Concepts, Equation & Example",
-          ytUrl: "https://www.youtube.com/watch?v=GgoP7gjHVSk"
-        },
-        questions: [
-          {
-            id: "d4-q1",
-            prompt: "A 40 N force acts at 30° to the end of a 0.50 m wrench. Find the torque magnitude (in N·m).",
-            answers: ["10", "10 nm", "10 n*m"],
-            displayAnswer: "10 N·m",
-            solution: "τ = rF sinθ = (0.50)(40)sin(30°) = 10 N·m."
-          },
-          {
-            id: "d4-q2",
-            prompt: "A uniform meterstick (0.20 kg) is pivoted at the 30 cm mark. At what cm mark must a 0.40 kg mass hang to balance it?",
-            answers: ["20", "20 cm"],
-            displayAnswer: "20 cm mark",
-            solution: "(0.40)x = (0.20)(20 cm) → x = 10 cm left of 30 cm = 20 cm mark."
-          },
-          {
-            id: "d4-q3",
-            prompt: "A uniform plank of mass M and length L rests on Support A at x = 0 and Support B at x = 3L/4. Find N_B in terms of M and g.",
-            answers: ["(2/3)mg", "2mg/3", "2/3 mg"],
-            displayAnswer: "(2/3)Mg",
-            solution: "Pivot at A: N_B(3L/4) = Mg(L/2) → N_B = (2/3)Mg."
-          }
-        ]
-      },
-      {
-        day: 3,
-        iso: "2026-12-23",
-        dateLabel: "Wed, Dec 23",
-        shortLabel: "SAT Class 4 Prep & Pre-Calc (3.8, 3.12) + Physics Unit 5 Guide",
-        topicHeading: "AP Pre-Calc (3.8 & 3.12): Tan x & Identities + Physics Unit 5 Guide",
-        milestone: { type: "guide", guideKey: "phys5", label: "★ Physics Unit 5 Review Guide" },
-        am: {
-          id: "d5-am",
-          title: "Homework Due Before Class 4",
-          desc: "Start the Prep Expert Writing Book, complete untimed Linear Test 1 Math Module 2, and take Vocab Quiz 3 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Writing Book (Pages 1–50)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 1 - Math Module 2 (Pages 40–48)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 3 + Vocab Quiz 3",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d5-pm",
-          tag: "Pre-Calc 3.8/3.12 + Guide",
-          title: "Graphing Tan x & Trig Identities + Physics Unit 5 Guide",
-          desc: "Master tangent asymptotes & Pythagorean identities, then read tomorrow's Physics Unit 5 Review Guide."
-        },
-        video: {
-          label: "The Algebros: 3.12A Trigonometric Identities",
-          embedUrl: "https://www.youtube-nocookie.com/embed/7DJ1KX5O7jw?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=7DJ1KX5O7jw"
-        },
-        page: {
-          label: "Enginearu AP Pre-Calc Unit 3 Notes (PDF)",
-          embedUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf",
-          extUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Pre-Calculus Topic 3.8 & 3.12: Tangent Function & Equivalent Representations",
-          ytLabel: "The Algebros — 3.12A Trigonometric Identities",
-          ytUrl: "https://www.youtube.com/watch?v=7DJ1KX5O7jw"
-        },
-        questions: [
-          {
-            id: "d5-q1",
-            prompt: "What is the period (in terms of π) of g(x) = 3 tan(4x - π)?",
-            answers: ["pi/4", "π/4"],
-            displayAnswer: "π/4",
-            solution: "Tangent base period is π → T = π / 4."
-          },
-          {
-            id: "d5-q2",
-            prompt: "Simplify completely to one trig function: (sec²θ - 1) / (sinθ · secθ).",
-            answers: ["tan(theta)", "tanθ", "tan theta", "tan"],
-            displayAnswer: "tan(θ)",
-            solution: "(tan²θ) / tanθ = tan(θ)."
-          },
-          {
-            id: "d5-q3",
-            prompt: "If sin(θ) + cos(θ) = 1/3, find the exact fractional value of sin(2θ).",
-            answers: ["-8/9"],
-            displayAnswer: "-8/9",
-            solution: "(sinθ + cosθ)² = 1 + sin(2θ) = 1/9 → sin(2θ) = -8/9."
-          }
-        ]
-      },
-      {
-        day: 4,
-        iso: "2026-12-24",
-        dateLabel: "Thu, Dec 24",
-        shortLabel: "SAT Class 5 (Part 1) & AP Physics 1 (5.4–5.6) + Unit 5 Test",
-        topicHeading: "AP Physics 1 (5.4–5.6): Rotational Inertia & Στ = Iα + Unit 5 Test",
-        milestone: { type: "test", label: "★ AP Physics 1 Unit 5 Mini-Test" },
-        am: {
-          id: "d6-am",
-          title: "Homework Due Before Class 5 (Part 1)",
-          desc: "Read Writing Book Pages 51–100, complete untimed Linear Test 1 R&W Module 2, and take Vocab Quiz 4 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Writing Book (Pages 51–100)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 1 - Reading & Writing Module 2 (Pages 16–28)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 4 + Vocab Quiz 4",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d6-pm",
-          tag: "Physics 5.4–5.6 + Unit 5 Test",
-          title: "Rotational Inertia & Newton's 2nd Law + Unit 5 Mini-Test",
-          desc: "Watch Beth & Beth on Moment of Inertia, then take the 4-question AP Physics 1 Unit 5 Mini-Test below."
-        },
-        video: {
-          label: "Physics with Beth & Beth: Moment of Inertia Point Masses",
-          embedUrl: "https://www.youtube-nocookie.com/embed/aF3Fk8d-08g?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=aF3Fk8d-08g"
-        },
-        page: {
-          label: "APlusPhysics: AP1 Rotation Problems (PDF)",
-          embedUrl: "https://www.aplusphysics.com/ap1/Problems/AP1%20Rotation.pdf",
-          extUrl: "https://www.aplusphysics.com/ap1/Problems/AP1%20Rotation.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Physics 1 Topic 5.4 & 5.5: Rotational Inertia & Newton's 2nd Law for Rotation",
-          ytLabel: "Physics with Beth & Beth — Moment of Inertia Point Masses",
-          ytUrl: "https://www.youtube.com/watch?v=aF3Fk8d-08g"
-        },
-        questions: [
-          {
-            id: "d6-u5-q1",
-            prompt: "[Unit 5 Test Q1] Two 2.0 kg point masses sit on a massless rod at 0.50 m and 1.50 m from the pivot. Find I (in kg·m²).",
-            answers: ["5", "5.0"],
-            displayAnswer: "5.0 kg·m²",
-            solution: "I = 2.0(0.50)² + 2.0(1.50)² = 0.50 + 4.50 = 5.0 kg·m²."
-          },
-          {
-            id: "d6-u5-q2",
-            prompt: "[Unit 5 Test Q2] A uniform disk (I = ½MR²) of mass 4.0 kg and radius 0.50 m feels a net torque of 3.0 N·m. Find α (in rad/s²).",
-            answers: ["6", "6.0"],
-            displayAnswer: "6.0 rad/s²",
-            solution: "I = ½(4.0)(0.50)² = 0.50 kg·m² → α = 3.0 / 0.50 = 6.0 rad/s²."
-          },
-          {
-            id: "d6-u5-q3",
-            prompt: "[Unit 5 Test Q3] A hanging block of mass m accelerates downward while unwinding a massive pulley (I > 0). Is string tension T greater than, less than, or equal to mg?",
-            answers: ["less than", "less", "< mg"],
-            displayAnswer: "Less than mg",
-            solution: "Since mg - T = ma > 0, T must be strictly less than mg."
-          },
-          {
-            id: "d6-u5-q4",
-            prompt: "[Unit 5 Test Q4] A block of mass m hangs from a solid cylinder pulley (M, R, I = ½MR²). Derive downward acceleration a in terms of m, M, and g.",
-            answers: ["2mg/(2m+m)", "mg/(m+m/2)", "2mg / (2m + M)"],
-            displayAnswer: "2mg / (2m + M)",
-            solution: "mg - T = ma and TR = (½MR²)(a/R) → T = ½Ma → a = 2mg / (2m + M)."
-          }
-        ]
-      },
-      {
-        day: 5,
-        iso: "2026-12-25",
-        dateLabel: "Fri, Dec 25",
-        shortLabel: "SAT Practice Test 2 (Timed) & Practice Test 2 Error Review",
-        topicHeading: "Digital SAT Practice Test 2 Error Review & Week 1 Recall",
-        am: {
-          id: "d7-am",
-          title: "Homework Due Before Class 5 (Part 2) — Full-Length Exam",
-          desc: "Take your second full-length adaptive Digital SAT Practice Test under timed exam conditions.",
-          subtasks: [
-            "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 2"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d7-pm",
-          tag: "SAT Test 2 Error Review",
-          title: "Practice Test 2 Error Review & Week 1 Spiral",
-          desc: "Log every missed question from Digital SAT Practice Test 2 and run 3 quick spiral review problems from Week 1."
-        },
-        video: {
-          label: "Beth & Beth: AP Physics 1 Unit 5 & 6 Playlist Hub",
-          embedUrl: "https://www.youtube-nocookie.com/embed/xJbTEyWE5OE?rel=0",
-          extUrl: "https://www.youtube.com/@PhysicswithBethandBeth2/playlists"
-        },
-        page: {
-          label: "Bluebook SAT Practice Portal",
-          embedUrl: "https://www.aplusphysics.com/courses/honors/ucm/gravity.html",
-          extUrl: "https://satsuite.collegeboard.org/practice"
-        },
-        rewatch: {
-          apTopic: "Week 1 Spiral Review (AP Pre-Calc 3.1–3.8 & AP Physics 1 Unit 5)",
-          ytLabel: "Physics with Beth & Beth Playlists",
-          ytUrl: "https://www.youtube.com/@PhysicswithBethandBeth2/playlists"
-        },
-        questions: [
-          {
-            id: "d7-q1",
-            prompt: "If 3^(2x - 1) = 27^(x - 2), what is the value of x?",
-            answers: ["5"],
-            displayAnswer: "5",
-            solution: "3^(2x - 1) = 3^(3x - 6) → 2x - 1 = 3x - 6 → x = 5."
-          },
-          {
-            id: "d7-q2",
-            prompt: "Evaluate cos(-5π/6) + tan(3π/4) without a calculator.",
-            answers: ["-sqrt(3)/2 - 1", "-√3/2 - 1"],
-            displayAnswer: "-√3/2 - 1",
-            solution: "cos(-5π/6) = -√3/2 and tan(3π/4) = -1."
-          },
-          {
-            id: "d7-q3",
-            prompt: "For what positive value of k does 2x² - kx + 8 = 0 have exactly one real solution?",
-            answers: ["8"],
-            displayAnswer: "8",
-            solution: "Discriminant (-k)² - 4(2)(8) = k² - 64 = 0 → k = 8."
-          }
-        ]
-      },
-      {
-        day: 6,
-        iso: "2026-12-26",
-        dateLabel: "Sat, Dec 26",
-        shortLabel: "SAT Class 6 Prep & AP Pre-Calc (3.9): Inverse Trig Functions",
-        topicHeading: "AP Pre-Calculus (3.9): Inverse Trig Functions & Domain Traps",
-        am: {
-          id: "d8-am",
-          title: "Homework Due Before Class 6",
-          desc: "Finish the Writing Book, complete untimed Linear Test 2 Math Module 1, and take Vocab Quiz 5 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Writing Book (Pages 101–End)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Math Module 1 (Pages 30–38)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 5 + Vocab Quiz 5",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d8-pm",
-          tag: "AP Pre-Calc • 3.9",
-          title: "Inverse Trig Functions & Domain Traps",
-          desc: "Master principal value ranges for arcsin, arccos, and arctan, and practice composite inverse traps."
-        },
-        video: {
-          label: "Organic Chem Tutor: Evaluating Inverse Trigonometric Functions",
-          embedUrl: "https://www.youtube-nocookie.com/embed/jt7p-mCC0ng?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=jt7p-mCC0ng"
-        },
-        page: {
-          label: "FlippedMath AP Pre-Calc Unit 3A Notes (PDF)",
-          embedUrl: "https://precalculus.flippedmath.com/uploads/1/1/3/0/11305589/appc_unit_3a_ca.pdf",
-          extUrl: "https://precalculus.flippedmath.com/uploads/1/1/3/0/11305589/appc_unit_3a_ca.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Pre-Calculus Topic 3.9: Inverse Trigonometric Functions",
-          ytLabel: "The Organic Chemistry Tutor — Inverse Trigonometric Functions",
-          ytUrl: "https://www.youtube.com/watch?v=jt7p-mCC0ng"
-        },
-        questions: [
-          {
-            id: "d8-q1",
-            prompt: "Find the exact value of arccos(-√2/2) + arcsin(-1/2) in radians.",
-            answers: ["7pi/12", "7π/12"],
-            displayAnswer: "7π/12",
-            solution: "3π/4 + (-π/6) = 9π/12 - 2π/12 = 7π/12."
-          },
-          {
-            id: "d8-q2",
-            prompt: "Evaluate tan(arccos(5/13)) without a calculator.",
-            answers: ["12/5"],
-            displayAnswer: "12/5",
-            solution: "5-12-13 right triangle in Quad I → opposite/adjacent = 12/5."
-          },
-          {
-            id: "d8-q3",
-            prompt: "Evaluate arcsin(sin(4π/3)). (Watch the restricted range [-π/2, π/2]!)",
-            answers: ["-pi/3", "-π/3"],
-            displayAnswer: "-π/3",
-            solution: "sin(4π/3) = -√3/2 → arcsin(-√3/2) = -π/3."
-          }
-        ]
-      },
-      {
-        day: 7,
-        iso: "2026-12-27",
-        dateLabel: "Sun, Dec 27",
-        shortLabel: "SAT Class 7 (Part 1) & AP Physics 1 (6.1–6.2): Rotational KE",
-        topicHeading: "AP Physics 1 (6.1–6.2): Rotational Kinetic Energy & Rolling",
-        am: {
-          id: "d9-am",
-          title: "Homework Due Before Class 7 (Part 1)",
-          desc: "Start the Reading Book, complete untimed Linear Test 2 R&W Module 1, and take Vocab Quiz 6 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Reading Book (Pages 1–50)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Reading & Writing Module 1 (Pages 2–14)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 6 + Vocab Quiz 6",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d9-pm",
-          tag: "AP Physics 1 • 6.1–6.2",
-          title: "Rotational Kinetic Energy & Rolling Without Slipping",
-          desc: "Watch Beth & Beth on Work-Energy & Mechanical Energy Conservation alongside APlusPhysics Rotational KE."
-        },
-        video: {
-          label: "Physics with Beth & Beth: Work-Energy Theorem in Rotation",
-          embedUrl: "https://www.youtube-nocookie.com/embed/xJTqYglbaio?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=xJTqYglbaio"
-        },
-        page: {
-          label: "APlusPhysics: Honors Rotational Kinetic Energy",
-          embedUrl: "https://www.aplusphysics.com/courses/honors/rotation/honors_rotKE.html",
-          extUrl: "https://www.aplusphysics.com/courses/honors/rotation/honors_rotKE.html"
-        },
-        rewatch: {
-          apTopic: "AP Physics 1 Topic 6.1 & 6.2: Rotational Kinetic Energy & Rolling Without Slipping",
-          ytLabel: "Physics with Beth & Beth — Work-Energy Theorem in Rotation",
-          ytUrl: "https://www.youtube.com/watch?v=xJTqYglbaio"
-        },
-        questions: [
-          {
-            id: "d9-q1",
-            prompt: "A solid sphere (I = 2/5 MR²) of mass 5.0 kg rolls without slipping at v = 4.0 m/s. Find total kinetic energy (in J).",
-            answers: ["56", "56 j"],
-            displayAnswer: "56 J",
-            solution: "K_tot = (7/10)mv² = 0.7 × 5.0 × 16 = 56 J."
-          },
-          {
-            id: "d9-q2",
-            prompt: "A hoop (MR²), solid cylinder (½MR²), and solid sphere (2/5 MR²) roll from rest down the same ramp. Which reaches the bottom first?",
-            answers: ["solid sphere", "sphere"],
-            displayAnswer: "Solid sphere",
-            solution: "Smallest I factor (2/5) puts the largest fraction of U_g into translational KE."
-          },
-          {
-            id: "d9-q3",
-            prompt: "A solid cylinder (I = ½MR²) rolls without slipping from rest down height h. Derive speed v at the bottom in terms of g and h.",
-            answers: ["sqrt(4gh/3)", "√(4gh/3)"],
-            displayAnswer: "√(4gh/3)",
-            solution: "Mgh = ½Mv² + ¼Mv² = (3/4)Mv² → v = √(4gh/3)."
-          }
-        ]
-      },
-      {
-        day: 8,
-        iso: "2026-12-28",
-        dateLabel: "Mon, Dec 28",
-        shortLabel: "SAT Practice Test 3 (Timed) & Pre-Calc (3.10) + Physics Unit 6 Guide",
-        topicHeading: "AP Pre-Calc (3.10): Trig Equations + Physics Unit 6 Review Guide",
-        milestone: { type: "guide", guideKey: "phys6", label: "★ Physics Unit 6 Review Guide" },
-        am: {
-          id: "d10-am",
-          title: "Homework Due Before Class 7 (Part 2) — Full-Length Exam",
-          desc: "Complete your third full-length adaptive Digital SAT Practice Test under timed conditions.",
-          subtasks: [
-            "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 3"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d10-pm",
-          tag: "Pre-Calc 3.10 + Guide",
-          title: "Solving Trig Equations on [0, 2π) + Physics Unit 6 Guide",
-          desc: "Solve multi-step trig equations without losing roots, then review tomorrow's Physics Unit 6 Review Guide."
-        },
-        video: {
-          label: "The Algebros: 3.10 Trigonometric Equations and Inequalities",
-          embedUrl: "https://www.youtube-nocookie.com/embed/H-ylPaHPjvI?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=H-ylPaHPjvI"
-        },
-        page: {
-          label: "Enginearu AP Pre-Calc Unit 3 Notes (PDF)",
-          embedUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf",
-          extUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Pre-Calculus Topic 3.10: Trigonometric Equations and Inequalities",
-          ytLabel: "The Algebros — 3.10 Trigonometric Equations and Inequalities",
-          ytUrl: "https://www.youtube.com/watch?v=H-ylPaHPjvI"
-        },
-        questions: [
-          {
-            id: "d10-q1",
-            prompt: "Solve 2 cos(θ) + √3 = 0 on [0, 2π). Separate answers with a comma.",
-            answers: ["5pi/6, 7pi/6", "5π/6, 7π/6"],
-            displayAnswer: "5π/6, 7π/6",
-            solution: "cos(θ) = -√3/2 in Quadrants II and III → 5π/6, 7π/6."
-          },
-          {
-            id: "d10-q2",
-            prompt: "How many distinct solutions does 2 sin²(x) - sin(x) - 1 = 0 have on [0, 2π)?",
-            answers: ["3"],
-            displayAnswer: "3 solutions",
-            solution: "(2sin x + 1)(sin x - 1) = 0 → x = π/2, 7π/6, 11π/6 (3 solutions)."
-          },
-          {
-            id: "d10-q3",
-            prompt: "How many total solutions does cos(3x) = 1/2 have on [0, 2π)?",
-            answers: ["6"],
-            displayAnswer: "6 solutions",
-            solution: "2 solutions per period × 3 periods on [0, 6π) = 6 solutions."
-          }
-        ]
-      },
-      {
-        day: 9,
-        iso: "2026-12-29",
-        dateLabel: "Tue, Dec 29",
-        shortLabel: "SAT Class 8 Prep & AP Physics 1 (6.3–6.4) + Unit 6 Test",
-        topicHeading: "AP Physics 1 (6.3–6.4): Angular Momentum + Unit 6 Test",
-        milestone: { type: "test", label: "★ AP Physics 1 Unit 6 Mini-Test" },
-        am: {
-          id: "d11-am",
-          title: "Homework Due Before Class 8",
-          desc: "Read Reading Book Pages 51–100, complete untimed Linear Test 2 Math Module 2, and take Vocab Quiz 7 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Reading Book (Pages 51–100)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Math Module 2 (Pages 40–47)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 7 + Vocab Quiz 7",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d11-pm",
-          tag: "Physics 6.3–6.4 + Unit 6 Test",
-          title: "Angular Momentum Conservation + Unit 6 Mini-Test",
-          desc: "Watch Beth & Beth on Angular Momentum, then take the 4-question AP Physics 1 Unit 6 Mini-Test below."
-        },
-        video: {
-          label: "Physics with Beth & Beth: Angular Momentum & Conservation",
-          embedUrl: "https://www.youtube-nocookie.com/embed/-hKbnOXGOws?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=-hKbnOXGOws"
-        },
-        page: {
-          label: "APlusPhysics: Honors Angular Momentum",
-          embedUrl: "https://www.aplusphysics.com/courses/honors/rotation/honors_angmomentum.html",
-          extUrl: "https://www.aplusphysics.com/courses/honors/rotation/honors_angmomentum.html"
-        },
-        rewatch: {
-          apTopic: "AP Physics 1 Topic 6.3 & 6.4: Angular Momentum & Conservation of L",
-          ytLabel: "Physics with Beth & Beth — Angular Momentum & Conservation",
-          ytUrl: "https://www.youtube.com/watch?v=-hKbnOXGOws"
-        },
-        questions: [
-          {
-            id: "d11-u6-q1",
-            prompt: "[Unit 6 Test Q1] A skater with I = 3.6 kg·m² spins at 2.0 rad/s and pulls arms in to I = 1.2 kg·m². Find new ω_f (in rad/s).",
-            answers: ["6", "6.0"],
-            displayAnswer: "6.0 rad/s",
-            solution: "I_i ω_i = I_f ω_f → (3.6)(2.0) = (1.2)ω_f → ω_f = 6.0 rad/s."
-          },
-          {
-            id: "d11-u6-q2",
-            prompt: "[Unit 6 Test Q2] A 0.50 kg puck slides at 4.0 m/s at perpendicular distance 0.75 m from pivot P. Find L (in kg·m²/s).",
-            answers: ["1.5", "1.50"],
-            displayAnswer: "1.5 kg·m²/s",
-            solution: "L = r⊥ m v = (0.75)(0.50)(4.0) = 1.5 kg·m²/s."
-          },
-          {
-            id: "d11-u6-q3",
-            prompt: "[Unit 6 Test Q3] When the skater in Q1 pulls her arms inward (Στ_ext = 0), does her rotational kinetic energy increase, decrease, or stay the same?",
-            answers: ["increase", "increases"],
-            displayAnswer: "Increases",
-            solution: "L is constant and K_rot = L²/(2I), so decreasing I increases K_rot."
-          },
-          {
-            id: "d11-u6-q4",
-            prompt: "[Unit 6 Test Q4] Clay of mass m drops onto the rim of a disk (M, R, I = ½MR²) rotating at ω₀. Derive ω_f in terms of m, M, and ω₀.",
-            answers: ["m*omega0/(m+2m)", "Mω₀/(M + 2m)", "M*omega0/(M + 2m)"],
-            displayAnswer: "Mω₀ / (M + 2m)",
-            solution: "(½MR²)ω₀ = (½MR² + mR²)ω_f → ω_f = Mω₀ / (M + 2m)."
-          }
-        ]
-      },
-      {
-        day: 10,
-        iso: "2026-12-30",
-        dateLabel: "Wed, Dec 30",
-        shortLabel: "SAT Class 9 (Part 1) & Test 3 Review + Pre-Calc Unit 3 Guide",
-        topicHeading: "Practice Test 3 Error Review + Pre-Calc Unit 3 Review Guide",
-        milestone: { type: "guide", guideKey: "precalc3", label: "★ Pre-Calc Unit 3 Review Guide" },
-        am: {
-          id: "d12-am",
-          title: "Homework Due Before Class 9 (Part 1)",
-          desc: "Read Reading Book Pages 101–150, complete untimed Linear Test 2 R&W Module 2, and take Vocab Quiz 8 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Reading Book (Pages 101–150)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 2 - Reading & Writing Module 2 (Pages 16–29)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 8 + Vocab Quiz 8",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d12-pm",
-          tag: "Test 3 Review + Pre-Calc Guide",
-          title: "Practice Test 3 Error Review + Pre-Calc Unit 3 Guide",
-          desc: "Triage missed Practice Test 3 questions and read tomorrow's AP Pre-Calculus Unit 3 Review Guide."
-        },
-        video: {
-          label: "AP Precalculus Unit 3 Exam Review",
-          embedUrl: "https://www.youtube-nocookie.com/embed/ecQDKJInrHA?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=ecQDKJInrHA"
-        },
-        page: {
-          label: "Enginearu AP Pre-Calc Unit 3 Notes (PDF)",
-          embedUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf",
-          extUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Pre-Calculus Unit 3 Comprehensive Review (Topics 3.1–3.14)",
-          ytLabel: "AP Precalculus Unit 3 Complete Exam Review",
-          ytUrl: "https://www.youtube.com/watch?v=ecQDKJInrHA"
-        },
-        questions: [
-          {
-            id: "d12-q1",
-            prompt: "If 3x + 2y = 19 and 5x - 2y = 13, what is x + y?",
-            answers: ["7.5", "15/2"],
-            displayAnswer: "7.5",
-            solution: "8x = 32 → x = 4, y = 3.5 → x + y = 7.5."
-          },
-          {
-            id: "d12-q2",
-            prompt: "Evaluate cos(2·arcsin(3/5)) using a double-angle identity.",
-            answers: ["7/25", "0.28"],
-            displayAnswer: "7/25",
-            solution: "1 - 2(3/5)² = 1 - 18/25 = 7/25."
-          },
-          {
-            id: "d12-q3",
-            prompt: "A circle has equation x² - 6x + y² + 8y = 11. What is its radius?",
-            answers: ["6"],
-            displayAnswer: "6",
-            solution: "(x - 3)² + (y + 4)² = 11 + 9 + 16 = 36 → r = 6."
-          }
-        ]
-      },
-      {
-        day: 11,
-        iso: "2026-12-31",
-        dateLabel: "Thu, Dec 31",
-        shortLabel: "SAT Practice Test 4 (Timed) & Pre-Calc (3.13–3.14) + Unit 3 Test",
-        topicHeading: "AP Pre-Calc (3.13–3.14): Polar Coordinates & Graphs + Unit 3 Test",
-        milestone: { type: "test", label: "★ AP Pre-Calc Unit 3 Mini-Test" },
-        am: {
-          id: "d13-am",
-          title: "Homework Due Before Class 9 (Part 2) — Full-Length Exam",
-          desc: "Take your fourth full-length adaptive Digital SAT Practice Test under timed conditions.",
-          subtasks: [
-            "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 4"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d13-pm",
-          tag: "Pre-Calc 3.13–3.14 + Unit 3 Test",
-          title: "Polar Coordinates & Graphs + Pre-Calc Unit 3 Mini-Test",
-          desc: "Watch The Algebros 3.13 on Polar Coordinates, then take the 4-question AP Pre-Calc Unit 3 Mini-Test below."
-        },
-        video: {
-          label: "The Algebros: 3.13 Trigonometry and Polar Coordinates",
-          embedUrl: "https://www.youtube-nocookie.com/embed/fYvf83WLf30?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=fYvf83WLf30"
-        },
-        page: {
-          label: "Enginearu AP Pre-Calc Unit 3 Notes (PDF)",
-          embedUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf",
-          extUrl: "https://enginearu.com/wp-content/uploads/2026/05/precalc-unit3-trigonometry-polar.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Pre-Calculus Topic 3.13–3.14: Trigonometry and Polar Coordinates",
-          ytLabel: "The Algebros — 3.13 Trigonometry and Polar Coordinates",
-          ytUrl: "https://www.youtube.com/watch?v=fYvf83WLf30"
-        },
-        questions: [
-          {
-            id: "d13-u3-q1",
-            prompt: "[Unit 3 Test Q1] Convert the polar point (6, 2π/3) to exact rectangular coordinates (x, y).",
-            answers: ["(-3, 3sqrt(3))", "(-3, 3√3)", "-3, 3sqrt(3)"],
-            displayAnswer: "(-3, 3√3)",
-            solution: "x = 6 cos(2π/3) = -3, y = 6 sin(2π/3) = 3√3."
-          },
-          {
-            id: "d13-u3-q2",
-            prompt: "[Unit 3 Test Q2] How many petals does the polar rose r = 4 sin(5θ) have?",
-            answers: ["5"],
-            displayAnswer: "5 petals",
-            solution: "When n is odd in r = a sin(nθ), there are n = 5 petals."
-          },
-          {
-            id: "d13-u3-q3",
-            prompt: "[Unit 3 Test Q3] Evaluate arccos(cos(5π/4)) + arctan(-1) without a calculator.",
-            answers: ["pi/2", "π/2"],
-            displayAnswer: "π/2",
-            solution: "arccos(-√2/2) + (-π/4) = 3π/4 - π/4 = π/2."
-          },
-          {
-            id: "d13-u3-q4",
-            prompt: "[Unit 3 Test Q4] Rewrite r = 8 cos(θ) in standard rectangular circle form (x - h)² + y² = R².",
-            answers: ["(x-4)^2 + y^2 = 16", "(x - 4)^2 + y^2 = 16"],
-            displayAnswer: "(x - 4)² + y² = 16",
-            solution: "r² = 8r cosθ → x² + y² = 8x → (x - 4)² + y² = 16."
-          }
-        ]
-      },
-      {
-        day: 12,
-        iso: "2027-01-01",
-        dateLabel: "Fri, Jan 1",
-        shortLabel: "SAT Class 10 Prep & AP Physics 1: Mixed FRQ Review (Units 5 & 6)",
-        topicHeading: "AP Physics 1 (Units 5 & 6): Mixed FRQ Synthesis & Gravity",
-        am: {
-          id: "d14-am",
-          title: "Homework Due Before Class 10",
-          desc: "Finish the Reading Book, complete untimed Linear Test 3 Math Module 1, and take Vocab Quiz 9 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Reading Book (Pages 151–End)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Math Module 1 (Pages 32–38)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 9 + Vocab Quiz 9",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d14-pm",
-          tag: "AP Physics 1 • Units 5–6",
-          title: "Mixed FRQ Synthesis (Torque, Energy & Angular Momentum)",
-          desc: "Solve multi-part AP Physics 1 FRQ setups combining rotational collisions, energy, and orbital gravity."
-        },
-        video: {
-          label: "AP Physics 1: Unit 5 & 6 Full Review",
-          embedUrl: "https://www.youtube-nocookie.com/embed/9Gim6CfJ7g8?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=9Gim6CfJ7g8"
-        },
-        page: {
-          label: "APlusPhysics: Circular Motion & Universal Gravitation",
-          embedUrl: "https://www.aplusphysics.com/courses/honors/ucm/gravity.html",
-          extUrl: "https://www.aplusphysics.com/courses/honors/ucm/gravity.html"
-        },
-        rewatch: {
-          apTopic: "AP Physics 1 Units 5 & 6 Synthesis & Orbital Gravity",
-          ytLabel: "AP Physics 1 — Unit 5 & 6 Complete Review",
-          ytUrl: "https://www.youtube.com/watch?v=9Gim6CfJ7g8"
-        },
-        questions: [
-          {
-            id: "d14-q1",
-            prompt: "Satellite A orbits Earth at radius R and Satellite B orbits at radius 4R. Find the speed ratio v_A / v_B.",
-            answers: ["2"],
-            displayAnswer: "2",
-            solution: "v = √(GM/r) → v_A / v_B = √(4R / R) = 2."
-          },
-          {
-            id: "d14-q2",
-            prompt: "A bullet embeds into the bottom tip of a hanging pivoted rod. Is linear momentum conserved during the impact? (Yes or No)",
-            answers: ["no"],
-            displayAnswer: "No",
-            solution: "No — the fixed pivot exerts an external reaction impulse, so only angular momentum about the pivot is conserved."
-          },
-          {
-            id: "d14-q3",
-            prompt: "A turntable of inertia I spins at ω₀. A non-rotating ring of inertia I drops onto it and sticks. What fraction of initial K_rot remains?",
-            answers: ["1/2", "0.5"],
-            displayAnswer: "1/2",
-            solution: "ω_f = ω₀/2 → K_f / K_i = [½(2I)(ω₀/2)²] / [½Iω₀²] = 1/2."
-          }
-        ]
-      },
-      {
-        day: 13,
-        iso: "2027-01-02",
-        dateLabel: "Sat, Jan 2",
-        shortLabel: "SAT Class 11 Prep + Practice Test 5 & Semester 2 Setup",
-        topicHeading: "Semester 2 Organization & Mixed Accuracy Warm-Up",
-        am: {
-          id: "d15-am",
-          title: "Homework Due Before Class 11",
-          desc: "Start the Math Book, complete untimed Linear Test 3 R&W Module 1, take Vocab Quiz 10 + Hard Math Quiz, and complete Practice Test 5.",
-          subtasks: [
-            "Read SAT Course Books: Math Book (Pages 1–50)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Reading & Writing Module 1 (Pages 2–15)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 10 + Vocab Quiz 10",
-            "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 5",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d15-pm",
-          tag: "Semester 2 Launch",
-          title: "Semester 2 Binders & Spring Syllabus Setup",
-          desc: "Organize Semester 2 AP binders and review core formulas ahead of the final two synthesis days."
-        },
-        video: {
-          label: "AP Precalculus Unit 3 Exam Review",
-          embedUrl: "https://www.youtube-nocookie.com/embed/ecQDKJInrHA?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=ecQDKJInrHA"
-        },
-        page: {
-          label: "My AP Classroom Portal",
-          embedUrl: "https://www.aplusphysics.com/courses/honors/rotation/honors_rotation.html",
-          extUrl: "https://myap.collegeboard.org"
-        },
-        rewatch: {
-          apTopic: "AP Classroom Daily Videos — Semester 2 Preview",
-          ytLabel: "AP Precalculus Unit 3 Exam Review",
-          ytUrl: "https://www.youtube.com/watch?v=ecQDKJInrHA"
-        },
-        questions: [
-          {
-            id: "d15-q1",
-            prompt: "If f(x) = 2x - 3 and g(x) = x² + 1, find f(g(-2)).",
-            answers: ["7"],
-            displayAnswer: "7",
-            solution: "g(-2) = 5 → f(5) = 2(5) - 3 = 7."
-          },
-          {
-            id: "d15-q2",
-            prompt: "Convert 225° to exact radians.",
-            answers: ["5pi/4", "5π/4"],
-            displayAnswer: "5π/4",
-            solution: "225° × (π/180°) = 5π/4."
-          },
-          {
-            id: "d15-q3",
-            prompt: "A wheel of radius 0.25 m rolls at 10 m/s without slipping. Find ω (in rad/s).",
-            answers: ["40", "40 rad/s"],
-            displayAnswer: "40 rad/s",
-            solution: "ω = v / r = 10 / 0.25 = 40 rad/s."
-          }
-        ]
-      },
-      {
-        day: 14,
-        iso: "2027-01-03",
-        dateLabel: "Sun, Jan 3",
-        shortLabel: "SAT Class 12 Prep & AP Pre-Calc Unit 3 Synthesis",
-        topicHeading: "AP Pre-Calculus Unit 3: Mixed No-Calculator Synthesis",
-        am: {
-          id: "d16-am",
-          title: "Homework Due Before Class 12",
-          desc: "Read Math Book Pages 51–100, complete untimed Linear Test 3 Math Module 2, and take Vocab Quiz 11 + Hard Math Quiz.",
-          subtasks: [
-            "Read SAT Course Books: Math Book (Pages 51–100)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Math Module 2 (Pages 40–47)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 11 + Vocab Quiz 11",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d16-pm",
-          tag: "AP Pre-Calc • Unit 3 Final",
-          title: "Unit 3 Mixed No-Calc Synthesis",
-          desc: "Combine identities, quadratic trig equations, and inverse trig domain restrictions without a calculator."
-        },
-        video: {
-          label: "The Algebros: 3.12B Equivalent Representations",
-          embedUrl: "https://www.youtube-nocookie.com/embed/0sHW-a1ktQE?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=0sHW-a1ktQE"
-        },
-        page: {
-          label: "FlippedMath AP Pre-Calc Unit 3A Notes (PDF)",
-          embedUrl: "https://precalculus.flippedmath.com/uploads/1/1/3/0/11305589/appc_unit_3a_ca.pdf",
-          extUrl: "https://precalculus.flippedmath.com/uploads/1/1/3/0/11305589/appc_unit_3a_ca.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Pre-Calculus Topic 3.10 & 3.12: Mixed Equations & Identities",
-          ytLabel: "The Algebros — 3.12B Equivalent Representations",
-          ytUrl: "https://www.youtube.com/watch?v=0sHW-a1ktQE"
-        },
-        questions: [
-          {
-            id: "d16-q1",
-            prompt: "Evaluate csc(5π/6) - cot(3π/4) without a calculator.",
-            answers: ["3"],
-            displayAnswer: "3",
-            solution: "csc(5π/6) = 2 and cot(3π/4) = -1 → 2 - (-1) = 3."
-          },
-          {
-            id: "d16-q2",
-            prompt: "Evaluate arccos(cos(-π/3)) + arctan(tan(3π/4)).",
-            answers: ["pi/12", "π/12"],
-            displayAnswer: "π/12",
-            solution: "π/3 + (-π/4) = π/12."
-          },
-          {
-            id: "d16-q3",
-            prompt: "Solve 2 cos²(x) + 3 sin(x) - 3 = 0 on [0, 2π). Separate solutions with commas.",
-            answers: ["pi/6, pi/2, 5pi/6", "π/6, π/2, 5π/6"],
-            displayAnswer: "π/6, π/2, 5π/6",
-            solution: "(2sin x - 1)(sin x - 1) = 0 → x = π/6, 5π/6, π/2."
-          }
-        ]
-      },
-      {
-        day: 15,
-        iso: "2027-01-04",
-        dateLabel: "Mon, Jan 4",
-        shortLabel: "SAT Post-Class 12 Final + Practice Test 6 & Physics Capstone",
-        topicHeading: "AP Physics 1 (Units 5 & 6): Final Capstone Derivations",
-        am: {
-          id: "d17-am",
-          title: "Homework Due Within 4 Days After Class 12",
-          desc: "Finish the Math Book, complete untimed Linear Test 3 R&W Module 2, take Vocab Quiz 12 + Hard Math Quiz, and finish Practice Test 6.",
-          subtasks: [
-            "Read SAT Course Books: Math Book (Pages 101–End)",
-            "Practice SAT Module (Untimed): College Board Linear SAT Test 3 - Reading & Writing Module 2 (Pages 16–28)",
-            "Complete Vocab Quiz: Memorize Vocabulary List 12 + Vocab Quiz 12",
-            "Full-Length Digital SAT Exam (Timed): Digital SAT Practice Test 6",
-            "Complete Hard Math Quiz: Hard Math Quiz"
-          ],
-          linkLabel: "Prep Expert Student Dashboard",
-          linkUrl: "https://prepexpert.com"
-        },
-        pm: {
-          id: "d17-pm",
-          tag: "AP Physics 1 • Capstone",
-          title: "Units 5 & 6 Mixed Symbolic Derivations",
-          desc: "Final break capstone: complete multi-part rotational dynamics and rolling energy derivations without a calculator."
-        },
-        video: {
-          label: "Physics with Beth & Beth: Rotational Dynamics & Static Equilibrium",
-          embedUrl: "https://www.youtube-nocookie.com/embed/j8r9joGxNEo?rel=0",
-          extUrl: "https://www.youtube.com/watch?v=j8r9joGxNEo"
-        },
-        page: {
-          label: "APlusPhysics: AP1 Rotation Problems (PDF)",
-          embedUrl: "https://www.aplusphysics.com/ap1/Problems/AP1%20Rotation.pdf",
-          extUrl: "https://www.aplusphysics.com/ap1/Problems/AP1%20Rotation.pdf"
-        },
-        rewatch: {
-          apTopic: "AP Physics 1 Units 5 & 6 Capstone Synthesis",
-          ytLabel: "Physics with Beth & Beth — Rotational Dynamics & Equilibrium",
-          ytUrl: "https://www.youtube.com/watch?v=j8r9joGxNEo"
-        },
-        questions: [
-          {
-            id: "d17-q1",
-            prompt: "A constant torque of 12 N·m acts on a wheel (I = 3.0 kg·m²) from rest for 4.0 s. Find rotational work done (in J).",
-            answers: ["384", "384 j"],
-            displayAnswer: "384 J",
-            solution: "α = 4 rad/s² → ω_f = 16 rad/s → W = ½(3.0)(16)² = 384 J."
-          },
-          {
-            id: "d17-q2",
-            prompt: "A block slides down a frictionless ramp of height h while a solid sphere rolls without slipping down an identical ramp. Which reaches the bottom faster?",
-            answers: ["block", "sliding block", "the block"],
-            displayAnswer: "The sliding block",
-            solution: "All of the block's U_g becomes ½mv², whereas the sphere splits U_g into translational and rotational KE."
-          },
-          {
-            id: "d17-q3",
-            prompt: "A uniform disk yo-yo (M, R, I = ½MR²) unwinds vertically from rest. Derive its downward acceleration a in terms of g.",
-            answers: ["2g/3", "(2/3)g", "2/3 g"],
-            displayAnswer: "(2/3)g",
-            solution: "Mg - T = Ma and TR = (½MR²)(a/R) → T = ½Ma → a = (2/3)g."
-          }
-        ]
+        }, 1000);
       }
-    ];
-
-    // =========================================================================
-    // 3. STATE & LOCALSTORAGE
-    // =========================================================================
-    const KEYS = {
-      selectedDay: "wb_simple_selected_day_v1",
-      doneTasks: "wb_simple_done_tasks_v1",
-      doneSubtasks: "wb_simple_done_subtasks_v1",
-      doneSteps: "wb_simple_done_steps_v1",
-      missedQs: "wb_simple_missed_qs_v1",
-      savedAns: "wb_simple_saved_ans_v1"
-    };
-
-    let currentDay = 1;
-    let doneTasks = new Set();
-    let doneSubtasks = new Set();
-    let doneSteps = {};
-    let missedQs = new Set();
-    let savedAns = {};
-    let embedOpen = false;
-    let syllabusDrawerOpen = false;
-
-    function loadState() {
-      try {
-        const tasks = JSON.parse(localStorage.getItem(KEYS.doneTasks) || "[]");
-        if (Array.isArray(tasks)) doneTasks = new Set(tasks);
-
-        const subtasks = JSON.parse(localStorage.getItem(KEYS.doneSubtasks) || "[]");
-        if (Array.isArray(subtasks)) doneSubtasks = new Set(subtasks);
-
-        const steps = JSON.parse(localStorage.getItem(KEYS.doneSteps) || "{}");
-        if (steps && typeof steps === "object") doneSteps = steps;
-
-        const missed = JSON.parse(localStorage.getItem(KEYS.missedQs) || "[]");
-        if (Array.isArray(missed)) missedQs = new Set(missed);
-
-        const ans = JSON.parse(localStorage.getItem(KEYS.savedAns) || "{}");
-        if (ans && typeof ans === "object") savedAns = ans;
-      } catch (e) {}
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(KEYS.selectedDay, String(currentDay));
-        localStorage.setItem(KEYS.doneTasks, JSON.stringify([...doneTasks]));
-        localStorage.setItem(KEYS.doneSubtasks, JSON.stringify([...doneSubtasks]));
-        localStorage.setItem(KEYS.doneSteps, JSON.stringify(doneSteps));
-        localStorage.setItem(KEYS.missedQs, JSON.stringify([...missedQs]));
-        localStorage.setItem(KEYS.savedAns, JSON.stringify(savedAns));
-      } catch (e) {}
+    function resetTimer() {
+      clearInterval(timerId); timerId = null; timerSec = 25 * 60;
+      document.getElementById("timer-display").textContent = "25:00";
+      document.getElementById("timer-btn").textContent = "Start";
     }
 
-    // Local YYYY-MM-DD helper (never UTC ISO slicing)
-    function getLocalTodayISO() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    function selectDay(d) {
+      if (d < 1 || d > DAYS.length) return;
+      state.day = d; save(); render();
     }
 
-    function getInitialDayNumber() {
-      const todayISO = getLocalTodayISO();
-      const todayMatch = DAYS_DATA.find(d => d.iso === todayISO);
-      if (todayMatch) return todayMatch.day;
+    function changeDay(delta) { selectDay(state.day + delta); }
 
-      const saved = Number(localStorage.getItem(KEYS.selectedDay));
-      if (saved >= 1 && saved <= DAYS_DATA.length) return saved;
-
-      return 1;
+    function toggleDone(key) {
+      state.done[key] = !state.done[key];
+      save(); render();
     }
 
-    // =========================================================================
-    // 4. DAY SWITCHER CONTROLS
-    // =========================================================================
-    function populateDropdown() {
-      const sel = document.getElementById("day-dropdown");
-      sel.innerHTML = DAYS_DATA.map(d =>
-        `<option value="${d.day}">Day ${d.day} — ${d.dateLabel}: ${d.shortLabel}</option>`
+    function render() {
+      const d = DAYS.find(x => x.day === state.day) || DAYS[0];
+      const doneCount = Object.values(state.done).filter(Boolean).length;
+      document.getElementById("progress-text").textContent = `${doneCount} / ${DAYS.length * 2} blocks done`;
+
+      document.getElementById("day-select").innerHTML = DAYS.map(x =>
+        `<option value="${x.day}" ${x.day === d.day ? "selected" : ""}>Day ${x.day} (${x.date}) — ${x.label}</option>`
       ).join("");
-    }
+      document.getElementById("prev-btn").disabled = d.day === 1;
+      document.getElementById("next-btn").disabled = d.day === DAYS.length;
 
-    function selectDay(dayNum) {
-      if (dayNum < 1) dayNum = 1;
-      if (dayNum > DAYS_DATA.length) dayNum = DAYS_DATA.length;
-      currentDay = dayNum;
-      saveState();
-      renderPage();
-    }
+      const amKey = `d${d.day}-am`, pmKey = `d${d.day}-pm`;
+      const amDone = !!state.done[amKey], pmDone = !!state.done[pmKey];
 
-    function changeDayBy(delta) {
-      selectDay(currentDay + delta);
-    }
+      const ixlHtml = d.ixl.length ? `
+        <div class="pt-3 border-t border-[#E4D7C8] space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wide text-[#5E8268]">IXL Lessons</div>
+          ${d.ixl.map(i => `<a href="${i.url}" target="_blank" rel="noopener noreferrer" class="block text-sm font-medium text-[#2C1E16] hover:text-[#5E8268] underline decoration-[#E4D7C8]">→ ${i.label} ↗</a>`).join("")}
+        </div>` : "";
 
-    function jumpToToday() {
-      const todayISO = getLocalTodayISO();
-      const todayMatch = DAYS_DATA.find(d => d.iso === todayISO);
-      selectDay(todayMatch ? todayMatch.day : 1);
-    }
-
-    // =========================================================================
-    // 5. MAIN PAGE RENDERER
-    // =========================================================================
-    function renderPage() {
-      const totalDays = DAYS_DATA.length;
-      const dayObj = DAYS_DATA.find(d => d.day === currentDay) || DAYS_DATA[0];
-      const todayISO = getLocalTodayISO();
-      const isActualToday = dayObj.iso === todayISO;
-
-      // 1. Update Top Switcher Controls
-      document.getElementById("day-dropdown").value = String(dayObj.day);
-      document.getElementById("btn-prev-day").disabled = dayObj.day === 1;
-      document.getElementById("btn-next-day").disabled = dayObj.day === totalDays;
-
-      const statusBadge = document.getElementById("date-status-badge");
-      if (isActualToday) {
-        statusBadge.textContent = `Today • Day ${dayObj.day} of ${totalDays} (${dayObj.dateLabel})`;
-      } else if (todayISO < "2026-12-21") {
-        statusBadge.textContent = `Starts Mon, Dec 21 • Viewing Day ${dayObj.day} (${dayObj.dateLabel})`;
-      } else {
-        statusBadge.textContent = `Viewing Day ${dayObj.day} of ${totalDays} (${dayObj.dateLabel})`;
-      }
-
-      const milestonePill = document.getElementById("milestone-pill");
-      if (dayObj.milestone) {
-        milestonePill.textContent = dayObj.milestone.label;
-        milestonePill.classList.remove("hidden");
-      } else {
-        milestonePill.classList.add("hidden");
-      }
-
-      // Render D1-D15 Pills
-      const pillsRow = document.getElementById("day-pills-row");
-      pillsRow.innerHTML = DAYS_DATA.map(d => {
-        const isSelected = d.day === dayObj.day;
-        const bothDone = doneTasks.has(d.am.id) && doneTasks.has(d.pm.id);
-        const star = d.milestone ? "★" : "";
-        const check = bothDone ? "✓" : "";
-        let cls = "py-1.5 px-1 rounded-lg text-[11px] font-mono font-bold border transition-all text-center ";
-        if (isSelected) {
-          cls += "bg-terracotta text-cream border-terracotta shadow-xs scale-[1.03]";
-        } else if (bothDone) {
-          cls += "bg-matchaTint text-matcha border-matcha/40 hover:border-matcha";
-        } else {
-          cls += "bg-cream text-espresso border-mocha hover:bg-parchment";
-        }
-        return `<button type="button" onclick="selectDay(${d.day})" class="${cls}" title="Day ${d.day} (${d.dateLabel})">D${d.day}${check || star}</button>`;
-      }).join("");
-
-      // Overall Progress Pill (counts only active 15-day task IDs)
-      const validTaskIds = new Set(DAYS_DATA.flatMap(d => [d.am.id, d.pm.id]));
-      const totalDone = [...doneTasks].filter(id => validTaskIds.has(id)).length;
-      document.getElementById("overall-progress-pill").textContent = `${totalDone} / ${totalDays * 2} Blocks Done`;
-
-      // 2. Section 1: Study Order & Morning/Evening Tasks
-      document.getElementById("day-main-heading").textContent = `Day ${dayObj.day} — ${dayObj.dateLabel}`;
-      const dayDoneCount = (doneTasks.has(dayObj.am.id) ? 1 : 0) + (doneTasks.has(dayObj.pm.id) ? 1 : 0);
-      document.getElementById("day-done-badge").textContent = `${dayDoneCount} / 2 Blocks Done`;
-
-      const stepsBar = document.getElementById("study-steps-bar");
-      stepsBar.innerHTML = STUDY_ORDER_STEPS.map((label, idx) => {
-        const key = `${dayObj.day}-${idx}`;
-        const checked = !!doneSteps[key];
-        return `
-          <button type="button" onclick="toggleStep(${dayObj.day}, ${idx})"
-                  class="px-2.5 py-2 rounded-lg text-xs font-bold border text-left transition-all flex items-center gap-1.5 ${
-                    checked
-                      ? "bg-matchaTint text-matcha border-matcha/45 line-through"
-                      : "bg-cream text-espresso border-mocha hover:border-terracotta"
-                  }">
-            <span>${checked ? "✓" : "○"}</span>
-            <span>${label}</span>
-          </button>
-        `;
-      }).join("");
-
-      const amDone = doneTasks.has(dayObj.am.id);
-      const pmDone = doneTasks.has(dayObj.pm.id);
-      const subtasksList = Array.isArray(dayObj.am.subtasks) ? dayObj.am.subtasks : [];
-      const subtasksDoneCount = subtasksList.filter((_, i) => doneSubtasks.has(`${dayObj.am.id}-sub-${i}`)).length;
-
-      document.getElementById("tasks-grid").innerHTML = `
-        <div class="rounded-2xl p-4 border transition-all flex flex-col justify-between space-y-3 ${amDone ? "bg-matchaTint/50 border-matcha/50" : "bg-oat/70 border-mocha"}">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-cocoa">Morning SAT • 9:00 AM</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-terracotta/15 text-terracottaDark border border-terracotta/30">
-                Prep Expert (${subtasksDoneCount}/${subtasksList.length})
-              </span>
-            </div>
-            <h3 class="text-base font-bold text-espresso ${amDone ? "line-through opacity-75" : ""}">${dayObj.am.title}</h3>
-            <p class="text-xs text-cocoa leading-relaxed">${dayObj.am.desc}</p>
-            <div class="space-y-1.5 pt-1">
-              ${subtasksList.map((st, idx) => {
-                const subId = `${dayObj.am.id}-sub-${idx}`;
-                const isSubDone = doneSubtasks.has(subId);
-                return `
-                  <label class="flex items-start gap-2 p-2 rounded-xl border text-xs cursor-pointer transition-colors ${
-                    isSubDone
-                      ? "bg-matchaTint/70 border-matcha/40 text-matcha line-through"
-                      : "bg-cream border-mocha/80 text-espresso hover:border-terracotta"
-                  }">
-                    <input type="checkbox" ${isSubDone ? "checked" : ""} onchange="toggleSubtask('${dayObj.am.id}', ${idx})" class="mt-0.5 accent-[#5E8268] shrink-0">
-                    <span class="leading-snug">${st}</span>
-                  </label>
-                `;
-              }).join("")}
-            </div>
-          </div>
-          <div class="pt-2 border-t border-mocha/70 flex items-center justify-between gap-2">
-            <a href="${dayObj.am.linkUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-terracotta/15 hover:bg-terracotta hover:text-cream text-terracottaDark border border-terracotta/35 transition-colors">${dayObj.am.linkLabel} ↗</a>
-            <button type="button" onclick="toggleTask('${dayObj.am.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${amDone ? "bg-matcha text-cream" : "bg-espresso hover:bg-cocoa text-cream"}">
-              ${amDone ? "✓ Done" : "Mark Done"}
-            </button>
-          </div>
-        </div>
-
-        <div class="rounded-2xl p-4 border transition-all flex flex-col justify-between space-y-3 ${pmDone ? "bg-matchaTint/50 border-matcha/50" : "bg-oat/70 border-mocha"}">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-cocoa">Evening AP • 7:00 PM</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-matchaTint text-matcha border border-matcha/35">${dayObj.pm.tag}</span>
-            </div>
-            <h3 class="text-base font-bold text-espresso ${pmDone ? "line-through opacity-75" : ""}">${dayObj.pm.title}</h3>
-            <p class="text-xs text-cocoa leading-relaxed">${dayObj.pm.desc}</p>
-          </div>
-          <div class="pt-2 border-t border-mocha/70 flex items-center justify-between gap-2">
-            <a href="${dayObj.video.extUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-terracottaDark hover:underline">Watch Lesson ↗</a>
-            <button type="button" onclick="toggleTask('${dayObj.pm.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${pmDone ? "bg-matcha text-cream" : "bg-espresso hover:bg-cocoa text-cream"}">
-              ${pmDone ? "✓ Done" : "Mark Done"}
-            </button>
-          </div>
-        </div>
-      `;
-
-      // 3. Section 2: Watch & Read Links + Inline Embed
-      document.getElementById("watch-read-heading").textContent = dayObj.topicHeading;
-      document.getElementById("resource-links-row").innerHTML = `
-        <a href="${dayObj.video.extUrl}" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta/15 hover:bg-terracotta hover:text-cream text-terracottaDark border border-terracotta/35 transition-colors">
-          <span>▶ ${dayObj.video.label} ↗</span>
-        </a>
-        <a href="${dayObj.page.extUrl}" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-matchaTint hover:bg-matcha hover:text-cream text-matcha border border-matcha/35 transition-colors">
-          <span>📄 ${dayObj.page.label} ↗</span>
-        </a>
-      `;
-
-      document.getElementById("embed-video-label").textContent = dayObj.video.label;
-      document.getElementById("embed-video-ext").href = dayObj.video.extUrl;
-      document.getElementById("embed-page-label").textContent = dayObj.page.label;
-      document.getElementById("embed-page-ext").href = dayObj.page.extUrl;
-
-      if (embedOpen) {
-        document.getElementById("embed-video-iframe").src = dayObj.video.embedUrl;
-        document.getElementById("embed-page-iframe").src = dayObj.page.embedUrl;
-      }
-
-      // 4. Section 3: Practice Problems, Review Guides & Mini-Tests
-      const isTestDay = dayObj.milestone && dayObj.milestone.type === "test";
-      document.getElementById("practice-heading").textContent = isTestDay
-        ? `${dayObj.milestone.label.replace("★ ", "")} (4 Questions)`
-        : `Day ${dayObj.day} Teacher-Level Practice (3 No-Calc Problems)`;
-
-      const guideBox = document.getElementById("unit-guide-box");
-      if (dayObj.milestone && dayObj.milestone.type === "guide") {
-        const g = REVIEW_GUIDES[dayObj.milestone.guideKey];
-        guideBox.className = "rounded-2xl p-4 bg-matchaTint/60 border border-matcha/40 space-y-2";
-        guideBox.innerHTML = `
+      document.getElementById("day-card").innerHTML = `
+        <section class="rounded-2xl p-5 border ${amDone ? "bg-[#EBF2ED] border-[#5E8268]/40" : "bg-[#FFFDF9] border-[#E4D7C8]"} shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-bold text-espresso">${g.title}</h3>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-cream text-matcha border border-matcha/30">Day-Before Guide</span>
+            <span class="text-xs font-bold uppercase tracking-wide text-[#C47447]">Morning • SAT</span>
+            <button onclick="toggleDone('${amKey}')" class="px-3 py-1 rounded-lg text-xs font-bold ${amDone ? "bg-[#5E8268] text-white" : "bg-[#F3ECE1] text-[#2C1E16]"}">${amDone ? "✓ Done" : "Mark Done"}</button>
           </div>
-          <ul class="space-y-1.5 text-xs text-espresso leading-relaxed">
-            ${g.bullets.map(b => `<li class="p-2 rounded-lg bg-cream/90 border border-mocha/70">• ${b}</li>`).join("")}
-          </ul>
-        `;
-      } else {
-        guideBox.className = "hidden";
-        guideBox.innerHTML = "";
-      }
+          <h2 class="text-lg font-bold">${d.amTitle}</h2>
+          <ul class="list-disc list-inside text-sm text-[#6E5849] space-y-1">${d.amTasks.map(t => `<li>${t}</li>`).join("")}</ul>
+          <a href="https://prepexpert.com" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-[#A85D34] hover:underline">Open Prep Expert ↗</a>
+        </section>
 
-      const qContainer = document.getElementById("questions-container");
-      qContainer.innerHTML = dayObj.questions.map((q, idx) => {
-        const val = (savedAns[q.id] || "").replace(/"/g, "&quot;");
-        const isMissed = missedQs.has(q.id);
-        return `
-          <div class="rounded-2xl p-4 bg-oat/75 border ${isMissed ? "border-terracotta" : "border-mocha"} space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <p class="text-xs sm:text-sm font-bold text-espresso leading-relaxed">${idx + 1}. ${q.prompt}</p>
-              <button type="button" onclick="toggleMissedQuestion('${q.id}')"
-                      class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
-                        isMissed
-                          ? "bg-terracotta text-cream border-terracotta"
-                          : "bg-cream text-cocoa hover:text-terracottaDark border-mocha"
-                      }">
-                ${isMissed ? "Flagged for Rewatch" : "I Missed This / Need Help"}
-              </button>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="input-${q.id}" value="${val}"
-                     placeholder="Type your final answer..."
-                     onkeydown="if(event.key==='Enter') checkAnswer('${q.id}')"
-                     class="flex-1 px-3 py-2 rounded-xl text-xs font-mono bg-cream text-espresso border border-mocha focus:outline-none focus:border-terracotta">
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="checkAnswer('${q.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracottaDark text-cream transition-colors">
-                  Check Answer
-                </button>
-                <button type="button" onclick="toggleSolution('${q.id}')" class="px-3 py-2 rounded-xl text-xs font-bold bg-cream hover:bg-parchment text-espresso border border-mocha transition-colors">
-                  Solution
-                </button>
-              </div>
-            </div>
-
-            <div id="fb-${q.id}" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
-
-            <div id="sol-${q.id}" class="sol-box hidden rounded-xl p-3 bg-cream border border-mocha text-xs text-espresso space-y-1">
-              <div class="font-bold text-matcha">Answer: <span class="font-mono">${q.displayAnswer}</span></div>
-              <p class="text-cocoa leading-relaxed">${q.solution}</p>
-            </div>
+        <section class="rounded-2xl p-5 border ${pmDone ? "bg-[#EBF2ED] border-[#5E8268]/40" : "bg-[#FFFDF9] border-[#E4D7C8]"} shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wide text-[#5E8268]">Afternoon • AP</span>
+            <button onclick="toggleDone('${pmKey}')" class="px-3 py-1 rounded-lg text-xs font-bold ${pmDone ? "bg-[#5E8268] text-white" : "bg-[#F3ECE1] text-[#2C1E16]"}">${pmDone ? "✓ Done" : "Mark Done"}</button>
           </div>
-        `;
-      }).join("");
-
-      updateRewatchBox(dayObj);
-    }
-
-    // =========================================================================
-    // 6. INTERACTIONS: TASKS, STEPS, EMBEDS, ANSWER CHECKER & REWATCH BOX
-    // =========================================================================
-    function toggleTask(taskId) {
-      if (doneTasks.has(taskId)) doneTasks.delete(taskId);
-      else doneTasks.add(taskId);
-      saveState();
-      renderPage();
-    }
-
-    function toggleSubtask(amId, idx) {
-      const subId = `${amId}-sub-${idx}`;
-      if (doneSubtasks.has(subId)) doneSubtasks.delete(subId);
-      else doneSubtasks.add(subId);
-
-      const dayObj = DAYS_DATA.find(d => d.am.id === amId);
-      if (dayObj && Array.isArray(dayObj.am.subtasks)) {
-        const allChecked = dayObj.am.subtasks.every((_, i) => doneSubtasks.has(`${amId}-sub-${i}`));
-        if (allChecked) doneTasks.add(amId);
-        else doneTasks.delete(amId);
-      }
-      saveState();
-      renderPage();
-    }
-
-    function toggleSatSyllabusDrawer() {
-      syllabusDrawerOpen = !syllabusDrawerOpen;
-      const drawer = document.getElementById("sat-syllabus-drawer");
-      const chev = document.getElementById("syllabus-drawer-chevron");
-      if (syllabusDrawerOpen) {
-        drawer.classList.remove("hidden");
-        chev.textContent = "Hide ▲";
-      } else {
-        drawer.classList.add("hidden");
-        chev.textContent = "Show ▼";
-      }
-    }
-
-    function renderFullSyllabusDrawer() {
-      const grid = document.getElementById("full-13-syllabus-grid");
-      if (!grid) return;
-      grid.innerHTML = PREP_EXPERT_13_ASSIGNMENTS.map(a => `
-        <div class="p-3 rounded-xl bg-cream border border-mocha space-y-1.5">
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-bold text-espresso">${a.due}</span>
-          </div>
-          <div class="text-[11px] font-bold text-terracottaDark">${a.scheduled}</div>
-          <ul class="space-y-1 text-[11px] text-cocoa list-disc pl-4">
-            ${a.items.map(it => `<li>${it}</li>`).join("")}
-          </ul>
-        </div>
-      `).join("");
-    }
-
-    function toggleStep(dayNum, stepIdx) {
-      const key = `${dayNum}-${stepIdx}`;
-      doneSteps[key] = !doneSteps[key];
-      saveState();
-      renderPage();
-    }
-
-    function toggleInlineEmbed() {
-      const dayObj = DAYS_DATA.find(d => d.day === currentDay) || DAYS_DATA[0];
-      const panel = document.getElementById("inline-embed-panel");
-      const btn = document.getElementById("toggle-embed-btn");
-      embedOpen = !embedOpen;
-
-      if (embedOpen) {
-        document.getElementById("embed-video-iframe").src = dayObj.video.embedUrl;
-        document.getElementById("embed-page-iframe").src = dayObj.page.embedUrl;
-        panel.classList.remove("hidden");
-        btn.textContent = "Hide Video & Lesson Page";
-      } else {
-        document.getElementById("embed-video-iframe").src = "";
-        document.getElementById("embed-page-iframe").src = "";
-        panel.classList.add("hidden");
-        btn.textContent = "Show Video & Lesson Page Here";
-      }
-    }
-
-    function normalizeAnswer(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/π/g, "pi")
-        .replace(/√/g, "sqrt")
-        .replace(/\s+/g, "");
-    }
-
-    function checkAnswer(qId) {
-      const dayObj = DAYS_DATA.find(d => d.day === currentDay) || DAYS_DATA[0];
-      const q = dayObj.questions.find(item => item.id === qId);
-      if (!q) return;
-
-      const input = document.getElementById(`input-${qId}`);
-      const fb = document.getElementById(`fb-${qId}`);
-      const raw = input.value.trim();
-
-      savedAns[qId] = raw;
-      saveState();
-
-      if (!raw) {
-        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300";
-        fb.textContent = "Type an answer first, or click 'I Missed This / Need Help' to see what to rewatch.";
-        fb.classList.remove("hidden");
-        return;
-      }
-
-      const normUser = normalizeAnswer(raw);
-      const isRight = q.answers.some(ans => normalizeAnswer(ans) === normUser);
-
-      if (isRight) {
-        missedQs.delete(qId);
-        saveState();
-        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-matchaTint text-matcha border border-matcha/40";
-        fb.textContent = `✓ Correct! (${q.displayAnswer})`;
-      } else {
-        missedQs.add(qId);
-        saveState();
-        fb.className = "text-xs font-bold px-3 py-2 rounded-xl bg-terracotta/15 text-terracottaDark border border-terracotta/35";
-        fb.textContent = `Not quite — check the solution or watch the recommended AP Classroom / YouTube video below.`;
-      }
-      fb.classList.remove("hidden");
-      updateRewatchBox(dayObj);
-    }
-
-    function toggleMissedQuestion(qId) {
-      if (missedQs.has(qId)) missedQs.delete(qId);
-      else missedQs.add(qId);
-      saveState();
-      renderPage();
-    }
-
-    function clearMissedForDay() {
-      const dayObj = DAYS_DATA.find(d => d.day === currentDay) || DAYS_DATA[0];
-      dayObj.questions.forEach(q => missedQs.delete(q.id));
-      saveState();
-      renderPage();
-    }
-
-    function updateRewatchBox(dayObj) {
-      const hasMissedToday = dayObj.questions.some(q => missedQs.has(q.id));
-      const box = document.getElementById("rewatch-callout-box");
-      if (!hasMissedToday) {
-        box.classList.add("hidden");
-        return;
-      }
-      box.classList.remove("hidden");
-      document.getElementById("rewatch-items-list").innerHTML = `
-        <div class="p-3 rounded-xl bg-cream border border-mocha flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-bold text-matcha">Official AP Classroom Video: ${dayObj.rewatch.apTopic}</div>
-            <div class="text-xs font-semibold text-espresso mt-0.5">YouTube Rewatch: ${dayObj.rewatch.ytLabel}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a href="${dayObj.rewatch.ytUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-terracotta text-cream hover:bg-terracottaDark">
-              Watch Video ↗
-            </a>
-            <a href="https://myap.collegeboard.org" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-parchment text-espresso border border-mocha hover:bg-mocha/60">
-              My AP ↗
-            </a>
-          </div>
-        </div>
+          <h2 class="text-lg font-bold">${d.pmTitle}</h2>
+          <a href="${d.pmLink.url}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-2 rounded-xl text-xs font-bold bg-[#EBF2ED] text-[#5E8268] border border-[#5E8268]/30 hover:bg-[#5E8268] hover:text-white transition-colors">
+            Open ${d.pmLink.label} ↗
+          </a>
+          ${ixlHtml}
+        </section>
       `;
     }
 
-    function toggleSolution(qId) {
-      const el = document.getElementById(`sol-${qId}`);
-      if (el) el.classList.toggle("hidden");
-    }
-
-    function revealAllSolutions() {
-      document.querySelectorAll(".sol-box").forEach(el => el.classList.remove("hidden"));
-    }
-
-    // =========================================================================
-    // 9. SIMPLE 1-ROW CAFE POMODORO TIMER + OPTIONAL AMBIENT AUDIO
-    // =========================================================================
-    let pomoMode = "focus";
-    let pomoSeconds = 25 * 60;
-    let pomoInterval = null;
-    let ambientCtx = null;
-    let ambientNode = null;
-    let ambientOn = false;
-
-    const POMO_DURATIONS = {
-      focus: 25 * 60,
-      deep: 50 * 60,
-      loop: 75 * 60,
-      break: 5 * 60
-    };
-
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
-    function setPomoMode(mode) {
-      clearInterval(pomoInterval);
-      pomoInterval = null;
-      pomoMode = mode;
-      pomoSeconds = POMO_DURATIONS[mode] || 25 * 60;
-      document.getElementById("pomo-display").textContent = formatTime(pomoSeconds);
-      document.getElementById("pomo-toggle-btn").textContent = "Start";
-
-      const modes = ["focus", "deep", "loop", "break"];
-      modes.forEach(m => {
-        const el = document.getElementById(`pomo-mode-${m}`);
-        if (!el) return;
-        if (m === mode) {
-          el.className = m === "break"
-            ? "px-2 py-1 rounded-md bg-matcha text-cream transition-colors"
-            : "px-2 py-1 rounded-md bg-terracotta text-cream transition-colors";
-        } else {
-          el.className = "px-2 py-1 rounded-md text-cocoa hover:text-espresso transition-colors";
-        }
-      });
-    }
-
-    function toggleCafeAmbient() {
-      const btn = document.getElementById("ambient-toggle-btn");
-      if (!ambientOn) {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          ambientCtx = ambientCtx || new AudioCtx();
-          if (ambientCtx.state === "suspended") ambientCtx.resume();
-          const bufferSize = ambientCtx.sampleRate * 2;
-          const noiseBuffer = ambientCtx.createBuffer(1, bufferSize, ambientCtx.sampleRate);
-          const output = noiseBuffer.getChannelData(0);
-          let lastOut = 0.0;
-          for (let i = 0; i < bufferSize; i++) {
-            const white = Math.random() * 2 - 1;
-            output[i] = (lastOut + 0.02 * white) / 1.02;
-            lastOut = output[i];
-            output[i] *= 0.14;
-          }
-          ambientNode = ambientCtx.createBufferSource();
-          ambientNode.buffer = noiseBuffer;
-          ambientNode.loop = true;
-          ambientNode.connect(ambientCtx.destination);
-          ambientNode.start(0);
-          ambientOn = true;
-          btn.textContent = "Audio: Rain";
-          btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-matchaTint text-matcha border border-matcha/40 transition-colors";
-        } catch (e) {}
-      } else {
-        if (ambientNode) {
-          try { ambientNode.stop(); } catch (e) {}
-          ambientNode = null;
-        }
-        ambientOn = false;
-        btn.textContent = "Audio: Off";
-        btn.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cream hover:bg-mocha/60 text-cocoa border border-mocha transition-colors";
-      }
-    }
-
-    function togglePomo() {
-      const btn = document.getElementById("pomo-toggle-btn");
-      if (pomoInterval) {
-        clearInterval(pomoInterval);
-        pomoInterval = null;
-        btn.textContent = "Resume";
-        return;
-      }
-      btn.textContent = "Pause";
-      pomoInterval = setInterval(() => {
-        if (pomoSeconds > 0) {
-          pomoSeconds--;
-          document.getElementById("pomo-display").textContent = formatTime(pomoSeconds);
-        } else {
-          clearInterval(pomoInterval);
-          pomoInterval = null;
-          setPomoMode(pomoMode === "focus" ? "break" : "focus");
-        }
-      }, 1000);
-    }
-
-    function resetPomo() {
-      setPomoMode(pomoMode);
-    }
-
-    // =========================================================================
-    // 10. INIT ON LOAD
-    // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      populateDropdown();
-      renderFullSyllabusDrawer();
-      currentDay = getInitialDayNumber();
-      renderPage();
-    });
+    render();
   </script>
 </body>
 </html>
