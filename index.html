@@ -48,193 +48,278 @@
 
     const DAYS = [
       {
-        day: 1, date: "Mon, Dec 21", label: "SAT Class 3 (Pt 1) • Pre-Calc 3.4–3.6",
+        day: 1, date: "Mon, Dec 21", label: "SAT Day • Pre-Calc 3.1",
         amTitle: "SAT Homework (Class 3, Pt 1)",
         amTasks: ["Introduction Book (p. 101–End)", "Linear Test 1 R&W Mod 1 (p. 2–14)", "Vocab Quiz 2 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["15 min ACT English or SAT R&W transitions", "Review 5 missed questions"],
-        pmTitle: "AP Pre-Calc 3.4–3.6: Sin & Cos Graphs",
+        prepType: "SAT",
+        prepTitle: "SAT Prep — R&W Transitions & Vocab",
+        prepTasks: ["15 min Khan Academy R&W transitions", "Review 5 missed questions"],
+        pmTitle: "Topic 3.1 — Periodic Phenomena",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.1 + Video (25:09)",
+          "Worksheet 3.1A + Video (27:28)",
+          "Worksheets 3.1B (7:19), 3.1C (5:39), 3.1D (9:18)",
+          "Worksheets 3.1E (4:44), 3.1F (3:30), 3.1G (4:45)"
+        ],
         ixl: [
-          { label: "Graph sine and cosine functions", url: "https://www.ixl.com/math/precalculus/graph-sine-and-cosine-functions" },
           { label: "Find properties of sine functions", url: "https://www.ixl.com/math/precalculus/find-properties-of-sine-functions" }
         ]
       },
       {
-        day: 2, date: "Tue, Dec 22", label: "SAT Test 1 • Pre-Calc 3.7–3.8",
+        day: 2, date: "Tue, Dec 22", label: "ACT Day • Pre-Calc 3.2 & 3.3",
         amTitle: "Digital SAT Practice Test 1 (Timed)",
         amTasks: ["Complete full timed Practice Test 1", "Review missed questions"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["1 timed ACT Math set (10 questions in 10 min)", "Log pacing errors"],
-        pmTitle: "AP Pre-Calc 3.7–3.8: Modeling & Tangent",
+        prepType: "ACT",
+        prepTitle: "ACT Prep — Math Pacing Set",
+        prepTasks: ["1 timed ACT Math set (10 questions in 10 min)", "Log pacing errors"],
+        pmTitle: "Topics 3.2–3.3 — Radians, Sin & Cos Values",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.2.1 + Video (15:56) & Notes 3.2.2 + Video (30:22)",
+          "Worksheet 3.2A (13:19) & Worksheet 3.2B (10:23)",
+          "Notes 3.3 + Video (28:49)",
+          "Worksheets 3.3A (6:13), 3.3B (3:36), 3.3C (4:20)",
+          "Games: Radians on Unit Circle (Blooket/Gimkit) & Sin/Cos Values (Blooket/Gimkit)"
+        ],
         ixl: [
-          { label: "Write equations of sine functions", url: "https://www.ixl.com/math/precalculus/write-equations-of-sine-functions-from-graphs" },
+          { label: "Convert between radians and degrees", url: "https://www.ixl.com/math/precalculus/convert-between-radians-and-degrees" },
+          { label: "Find trig ratios using the unit circle", url: "https://www.ixl.com/math/precalculus/find-trigonometric-ratios-using-the-unit-circle" }
+        ]
+      },
+      {
+        day: 3, date: "Wed, Dec 23", label: "SAT Day • Physics Unit 5",
+        amTitle: "SAT Homework (Class 4)",
+        amTasks: ["Writing Book (p. 1–50)", "Linear Test 1 Math Mod 2 (p. 40–48)", "Vocab Quiz 3 + Hard Math Quiz"],
+        prepType: "SAT",
+        prepTitle: "SAT Prep — Heart of Algebra",
+        prepTasks: ["15 min Khan Academy linear equations & systems", "Review Desmos shortcuts"],
+        pmTitle: "AP Physics 1 — Unit 5 Review (Rotation & Torque)",
+        pmLink: { label: "OpenStax Rotational Motion", url: "https://openstax.org/books/college-physics-2e/pages/10-introduction-to-rotation-angle-and-angular-velocity" },
+        unit3: [],
+        ixl: [
+          { label: "Optional: Convert between radians and degrees", url: "https://www.ixl.com/math/precalculus/convert-between-radians-and-degrees" }
+        ]
+      },
+      {
+        day: 4, date: "Thu, Dec 24", label: "ACT Day • Pre-Calc 3.4–3.5",
+        amTitle: "SAT Homework (Class 5, Pt 1)",
+        amTasks: ["Writing Book (p. 51–100)", "Linear Test 1 R&W Mod 2 (p. 16–28)", "Vocab Quiz 4 + Hard Math Quiz"],
+        prepType: "ACT",
+        prepTitle: "ACT Prep — English Punctuation",
+        prepTasks: ["ACT English punctuation rules (15 questions)", "Review comma/semicolon misses"],
+        pmTitle: "Topic 3.4–3.5 — Sine & Cosine Graphs",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.4–3.5 + Video (18:26)",
+          "Worksheet 3.4–3.5A + Video (13:16)",
+          "Worksheet 3.4–3.5B + Video (25:02)"
+        ],
+        ixl: [
+          { label: "Graph sine and cosine functions", url: "https://www.ixl.com/math/precalculus/graph-sine-and-cosine-functions" }
+        ]
+      },
+      {
+        day: 5, date: "Fri, Dec 25", label: "SAT Day • Pre-Calc 3.6",
+        amTitle: "Digital SAT Practice Test 2 (Timed)",
+        amTasks: ["Complete full timed Practice Test 2", "Log weak areas"],
+        prepType: "SAT",
+        prepTitle: "SAT Prep — Light Review",
+        prepTasks: ["Light review: 10 vocab flashcards or rest"],
+        pmTitle: "Topic 3.6 — Sinusoidal Function Transformations",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.6 + Video (28:30)",
+          "Worksheet 3.6A + Video (29:12)",
+          "Worksheet 3.6B + Video (24:55)",
+          "Worksheet 3.6C + Video (25:58)"
+        ],
+        ixl: [
+          { label: "Write equations of sine functions from graphs", url: "https://www.ixl.com/math/precalculus/write-equations-of-sine-functions-from-graphs" }
+        ]
+      },
+      {
+        day: 6, date: "Sat, Dec 26", label: "ACT Day • Pre-Calc 3.7",
+        amTitle: "SAT Homework (Class 6)",
+        amTasks: ["Writing Book (p. 101–End)", "Linear Test 2 Math Mod 1 (p. 30–38)", "Vocab Quiz 5 + Hard Math Quiz"],
+        prepType: "ACT",
+        prepTitle: "ACT Prep — Math Geometry & Trig",
+        prepTasks: ["10 ACT Math geometry/trig questions", "Check formulas missed"],
+        pmTitle: "Topic 3.7 — Sinusoidal Context & Data Modeling",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.7 + Video (14:32)",
+          "Worksheet 3.7A + Video (36:16)",
+          "Worksheet 3.7B + Video (11:49)"
+        ],
+        ixl: [
+          { label: "Find properties of sine functions", url: "https://www.ixl.com/math/precalculus/find-properties-of-sine-functions" }
+        ]
+      },
+      {
+        day: 7, date: "Sun, Dec 27", label: "SAT Day • Pre-Calc 3.8",
+        amTitle: "SAT Homework (Class 7, Pt 1)",
+        amTasks: ["Reading Book (p. 1–50)", "Linear Test 2 R&W Mod 1 (p. 2–14)", "Vocab Quiz 6 + Hard Math Quiz"],
+        prepType: "SAT",
+        prepTitle: "SAT Prep — R&W Main Idea",
+        prepTasks: ["15 min Khan Academy R&W central ideas & details", "Review 5 missed questions"],
+        pmTitle: "Topic 3.8 — The Tangent Function",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.8 + Video (19:40)",
+          "Worksheet 3.8A + Video (17:22)",
+          "Worksheet 3.8B + Video (21:21)",
+          "Games: Tangent Values (Blooket/Gimkit) & Sin/Cos/Tan Values (Blooket)"
+        ],
+        ixl: [
           { label: "Graph tangent functions", url: "https://www.ixl.com/math/precalculus/graph-tangent-functions" }
         ]
       },
       {
-        day: 3, date: "Wed, Dec 23", label: "SAT Class 4 • Physics Unit 5",
-        amTitle: "SAT Homework (Class 4)",
-        amTasks: ["Writing Book (p. 1–50)", "Linear Test 1 Math Mod 2 (p. 40–48)", "Vocab Quiz 3 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["1 ACT Science data passage (5–6 min)", "SAT Math heart-of-algebra drill"],
-        pmTitle: "AP Physics 1 — Unit 5 Review (Rotation & Torque)",
-        pmLink: { label: "OpenStax Rotational Motion", url: "https://openstax.org/books/college-physics-2e/pages/10-introduction-to-rotation-angle-and-angular-velocity" },
+        day: 8, date: "Mon, Dec 28", label: "ACT Day • Physics Unit 6",
+        amTitle: "Digital SAT Practice Test 3 (Timed)",
+        amTasks: ["Complete full timed Practice Test 3", "Review missed items"],
+        prepType: "ACT",
+        prepTitle: "ACT Prep — Science Data Passages",
+        prepTasks: ["2 timed ACT Science data passages (10–12 min)", "Log graph-reading mistakes"],
+        pmTitle: "AP Physics 1 — Unit 6 Review (Energy & Angular Momentum)",
+        pmLink: { label: "OpenStax Angular Momentum", url: "https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation" },
+        unit3: [],
+        ixl: []
+      },
+      {
+        day: 9, date: "Tue, Dec 29", label: "SAT Day • Pre-Calc 3.9",
+        amTitle: "SAT Homework (Class 8)",
+        amTasks: ["Reading Book (p. 51–100)", "Linear Test 2 Math Mod 2 (p. 40–47)", "Vocab Quiz 7 + Hard Math Quiz"],
+        prepType: "SAT",
+        prepTitle: "SAT Prep — Advanced Math & Desmos",
+        prepTasks: ["15 min quadratics/exponentials practice", "Review Desmos regression/intercepts"],
+        pmTitle: "Topic 3.9 — Inverse Trigonometric Functions",
+        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.9 + Video (12:27)",
+          "Worksheet 3.9A + Video (10:55)",
+          "Game: Inverse Trig Values (Blooket)"
+        ],
         ixl: [
-          { label: "Convert between radians and degrees", url: "https://www.ixl.com/math/precalculus/convert-between-radians-and-degrees" }
+          { label: "Inverses of sin, cos, and tan: radians", url: "https://www.ixl.com/math/precalculus/inverses-of-sin-cos-and-tan-radians" }
         ]
       },
       {
-        day: 4, date: "Thu, Dec 24", label: "SAT Class 5 (Pt 1) • Pre-Calc 3.9–3.10",
-        amTitle: "SAT Homework (Class 5, Pt 1)",
-        amTasks: ["Writing Book (p. 51–100)", "Linear Test 1 R&W Mod 2 (p. 16–28)", "Vocab Quiz 4 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["ACT English punctuation rules (15 questions)", "SAT vocab flashcards"],
-        pmTitle: "AP Pre-Calc 3.9–3.10: Inverse Trig & Equations",
+        day: 10, date: "Wed, Dec 30", label: "ACT Day • Pre-Calc 3.10",
+        amTitle: "SAT Homework (Class 9, Pt 1)",
+        amTasks: ["Reading Book (p. 101–150)", "Linear Test 2 R&W Mod 2 (p. 16–29)", "Vocab Quiz 8 + Hard Math Quiz"],
+        prepType: "ACT",
+        prepTitle: "ACT Prep — English Rhetorical Skills",
+        prepTasks: ["ACT English rhetorical skills (15 questions)", "Practice cutting wordiness"],
+        pmTitle: "Topic 3.10 — Trig Equations & Inequalities",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.10.1 + Video (28:04) & Notes 3.10.2 + Video (33:27)",
+          "Worksheet 3.10A (30:30) & Worksheet 3.10B (44:12)",
+          "Worksheet 3.10C (18:01) & Worksheet 3.10D (32:50)"
+        ],
         ixl: [
-          { label: "Inverses of sin, cos, and tan: radians", url: "https://www.ixl.com/math/precalculus/inverses-of-sin-cos-and-tan-radians" },
           { label: "Solve trigonometric equations", url: "https://www.ixl.com/math/precalculus/solve-trigonometric-equations" }
         ]
       },
       {
-        day: 5, date: "Fri, Dec 25", label: "SAT Test 2 • Pre-Calc 3.11",
-        amTitle: "Digital SAT Practice Test 2 (Timed)",
-        amTasks: ["Complete full timed Practice Test 2", "Log weak areas"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["Light review: 1 ACT Reading passage or rest"],
-        pmTitle: "AP Pre-Calc 3.11: Sec, Csc & Cot",
+        day: 11, date: "Thu, Dec 31", label: "SAT Day • Pre-Calc 3.11",
+        amTitle: "Digital SAT Practice Test 4 (Timed)",
+        amTasks: ["Complete full timed Practice Test 4", "Review missed items"],
+        prepType: "SAT",
+        prepTitle: "SAT Prep — Error Log Review",
+        prepTasks: ["Review hardest SAT Math & R&W misses from Test 4"],
+        pmTitle: "Topic 3.11 — Secant, Cosecant & Cotangent",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.11 + Video (13:49)",
+          "Worksheet 3.11A + Video (23:09)",
+          "Worksheet 3.11B + Video (22:23)"
+        ],
         ixl: [
           { label: "Find trig ratios using right triangles", url: "https://www.ixl.com/math/precalculus/find-trigonometric-ratios-using-right-triangles" }
         ]
       },
       {
-        day: 6, date: "Sat, Dec 26", label: "SAT Class 6 • Pre-Calc 3.12",
-        amTitle: "SAT Homework (Class 6)",
-        amTasks: ["Writing Book (p. 101–End)", "Linear Test 2 Math Mod 1 (p. 30–38)", "Vocab Quiz 5 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["10 ACT Math geometry/trig questions", "Review SAT grammar misses"],
-        pmTitle: "AP Pre-Calc 3.12: Trig Identities",
+        day: 12, date: "Fri, Jan 1", label: "ACT Day • Pre-Calc 3.12",
+        amTitle: "SAT Homework (Class 10)",
+        amTasks: ["Reading Book (p. 151–End)", "Linear Test 3 Math Mod 1 (p. 32–38)", "Vocab Quiz 9 + Hard Math Quiz"],
+        prepType: "ACT",
+        prepTitle: "ACT Prep — Math Mixed Set",
+        prepTasks: ["15 min ACT Math mixed set", "Review ACT formula sheet"],
+        pmTitle: "Topic 3.12 — Equivalent Trig Representations",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.12 + Video (31:00)",
+          "Worksheet 3.12A + Video (34:05)",
+          "Worksheet 3.12B + Video (16:33)",
+          "Game: Equivalent Representations (Blooket)"
+        ],
         ixl: [
           { label: "Trigonometric identities I", url: "https://www.ixl.com/math/precalculus/trigonometric-identities-i" },
           { label: "Trigonometric identities II", url: "https://www.ixl.com/math/precalculus/trigonometric-identities-ii" }
         ]
       },
       {
-        day: 7, date: "Sun, Dec 27", label: "SAT Class 7 (Pt 1) • Pre-Calc 3.13",
-        amTitle: "SAT Homework (Class 7, Pt 1)",
-        amTasks: ["Reading Book (p. 1–50)", "Linear Test 2 R&W Mod 1 (p. 2–14)", "Vocab Quiz 6 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["2 ACT Science conflicting-viewpoints/data sets", "SAT R&W main idea drill"],
-        pmTitle: "AP Pre-Calc 3.13–3.14: Polar Coordinates",
-        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
-        ixl: [
-          { label: "Convert rectangular & polar coordinates", url: "https://www.ixl.com/math/precalculus/convert-between-rectangular-and-polar-coordinates" },
-          { label: "Graph polar equations", url: "https://www.ixl.com/math/precalculus/graph-polar-equations" }
-        ]
-      },
-      {
-        day: 8, date: "Mon, Dec 28", label: "SAT Test 3 • Physics Unit 6",
-        amTitle: "Digital SAT Practice Test 3 (Timed)",
-        amTasks: ["Complete full timed Practice Test 3", "Review missed items"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["15 min ACT Reading speed drill", "Update error log"],
-        pmTitle: "AP Physics 1 — Unit 6 Review (Energy & Angular Momentum)",
-        pmLink: { label: "OpenStax Angular Momentum", url: "https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation" },
-        ixl: []
-      },
-      {
-        day: 9, date: "Tue, Dec 29", label: "SAT Class 8 • Pre-Calc 3.14–3.15",
-        amTitle: "SAT Homework (Class 8)",
-        amTasks: ["Reading Book (p. 51–100)", "Linear Test 2 Math Mod 2 (p. 40–47)", "Vocab Quiz 7 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["10 ACT Math functions/algebra questions", "SAT Math Desmos shortcuts"],
-        pmTitle: "AP Pre-Calc 3.14–3.15: Polar Rates of Change",
-        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
-        ixl: [
-          { label: "Match polar equations and graphs", url: "https://www.ixl.com/math/precalculus/match-polar-equations-and-graphs" }
-        ]
-      },
-      {
-        day: 10, date: "Wed, Dec 30", label: "SAT Class 9 (Pt 1) • Unit 3 Review",
-        amTitle: "SAT Homework (Class 9, Pt 1)",
-        amTasks: ["Reading Book (p. 101–150)", "Linear Test 2 R&W Mod 2 (p. 16–29)", "Vocab Quiz 8 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["ACT English rhetorical skills (15 questions)", "SAT R&W vocab-in-context"],
-        pmTitle: "AP Pre-Calc — Full Unit 3 Review",
-        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
-        ixl: [
-          { label: "Find trig ratios using the unit circle", url: "https://www.ixl.com/math/precalculus/find-trigonometric-ratios-using-the-unit-circle" },
-          { label: "Graph sine and cosine functions", url: "https://www.ixl.com/math/precalculus/graph-sine-and-cosine-functions" }
-        ]
-      },
-      {
-        day: 11, date: "Thu, Dec 31", label: "SAT Test 4 • Mixed Pre-Calc",
-        amTitle: "Digital SAT Practice Test 4 (Timed)",
-        amTasks: ["Complete full timed Practice Test 4", "Review missed items"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["1 timed ACT Science passage", "Review hardest SAT Math misses"],
-        pmTitle: "Targeted IXL Unit 3 Practice",
-        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
-        ixl: [
-          { label: "Solve trigonometric equations", url: "https://www.ixl.com/math/precalculus/solve-trigonometric-equations" }
-        ]
-      },
-      {
-        day: 12, date: "Fri, Jan 1", label: "SAT Class 10 • Pre-Calc Identities",
-        amTitle: "SAT Homework (Class 10)",
-        amTasks: ["Reading Book (p. 151–End)", "Linear Test 3 Math Mod 1 (p. 32–38)", "Vocab Quiz 9 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["15 min ACT Math mixed set", "Review SAT/ACT formula sheet"],
-        pmTitle: "Quick Trig Identity Drill",
-        pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
-        ixl: [
-          { label: "Trigonometric identities I", url: "https://www.ixl.com/math/precalculus/trigonometric-identities-i" }
-        ]
-      },
-      {
-        day: 13, date: "Sat, Jan 2", label: "SAT Class 11 + Test 5 • Polar Drill",
+        day: 13, date: "Sat, Jan 2", label: "SAT Day • Pre-Calc 3.13",
         amTitle: "SAT Homework (Class 11) + Practice Test 5",
         amTasks: ["Math Book (p. 1–50)", "Linear Test 3 R&W Mod 1 (p. 2–15)", "Vocab Quiz 10 + Hard Math Quiz", "Digital SAT Practice Test 5 (Timed)"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["1 ACT Reading passage (8–9 min)", "Review Practice Test 5 errors"],
-        pmTitle: "Polar Coordinates Refresher",
+        prepType: "SAT",
+        prepTitle: "SAT Prep — Practice Test 5 Review",
+        prepTasks: ["Review every missed question from Practice Test 5"],
+        pmTitle: "Topic 3.13 — Trigonometry & Polar Coordinates",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.13 + Video (26:25)",
+          "Worksheet 3.13A + Video (32:04)"
+        ],
         ixl: [
           { label: "Convert rectangular & polar coordinates", url: "https://www.ixl.com/math/precalculus/convert-between-rectangular-and-polar-coordinates" }
         ]
       },
       {
-        day: 14, date: "Sun, Jan 3", label: "SAT Class 12 • Final Polish",
+        day: 14, date: "Sun, Jan 3", label: "ACT Day • Pre-Calc 3.14",
         amTitle: "SAT Homework (Class 12)",
         amTasks: ["Math Book (p. 51–100)", "Linear Test 3 Math Mod 2 (p. 40–47)", "Vocab Quiz 11 + Hard Math Quiz"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["Review top 10 missed ACT/SAT concepts"],
-        pmTitle: "Final Unit 3 Polish",
+        prepType: "ACT",
+        prepTitle: "ACT Prep — Reading Speed Drill",
+        prepTasks: ["1 ACT Reading passage (8–9 min)", "Review top 5 ACT timing tips"],
+        pmTitle: "Topic 3.14 — Polar Function Graphs",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
+        unit3: [
+          "Notes 3.14 + Video (27:29)",
+          "Worksheet 3.14A + Video (31:23)",
+          "Worksheet 3.14B + Video (18:58)",
+          "Review: Common Polar Graphs"
+        ],
         ixl: [
-          { label: "IXL Precalculus Hub", url: "https://www.ixl.com/math/precalculus" }
+          { label: "Graph polar equations", url: "https://www.ixl.com/math/precalculus/graph-polar-equations" },
+          { label: "Match polar equations and graphs", url: "https://www.ixl.com/math/precalculus/match-polar-equations-and-graphs" }
         ]
       },
       {
-        day: 15, date: "Mon, Jan 4", label: "SAT Assignment 13 • Wrap-Up",
+        day: 15, date: "Mon, Jan 4", label: "SAT Day • Pre-Calc 3.15",
         amTitle: "Assignment 13 (Final Homework)",
         amTasks: ["Math Book (p. 101–End)", "Linear Test 3 R&W Mod 2 (p. 16–28)", "Vocab Quiz 12 + Hard Math Quiz", "Digital SAT Practice Test 6 (Timed)"],
-        actSatTitle: "ACT / SAT Quick Drill",
-        actSatTasks: ["Final error-log check & wrap-up"],
-        pmTitle: "Rest & Reset",
+        prepType: "SAT",
+        prepTitle: "SAT Prep — Final Wrap-Up",
+        prepTasks: ["Final error-log check & wrap-up"],
+        pmTitle: "Topic 3.15 — Rates of Change in Polar Functions",
         pmLink: { label: "Mrs. Sindel Math (Unit 3)", url: SINDEL },
-        ixl: []
+        unit3: [
+          "Notes 3.15 + Video (39:05)"
+        ],
+        ixl: [
+          { label: "IXL Precalculus Hub", url: "https://www.ixl.com/math/precalculus" }
+        ]
       }
     ];
 
-    let state = JSON.parse(localStorage.getItem("study_hub_clean_v2") || '{"day":1,"done":{}}');
+    let state = JSON.parse(localStorage.getItem("study_hub_clean_v4") || '{"day":1,"done":{},"items":{}}');
     let timerSec = 25 * 60, timerId = null;
 
-    function save() { localStorage.setItem("study_hub_clean_v2", JSON.stringify(state)); }
+    function save() { localStorage.setItem("study_hub_clean_v4", JSON.stringify(state)); }
 
     function toggleTimer() {
       const btn = document.getElementById("timer-btn");
@@ -274,6 +359,11 @@
       save(); render();
     }
 
+    function toggleItem(key) {
+      state.items[key] = !state.items[key];
+      save(); render();
+    }
+
     function render() {
       const d = DAYS.find(x => x.day === state.day) || DAYS[0];
       const doneCount = Object.values(state.done).filter(Boolean).length;
@@ -287,6 +377,27 @@
 
       const amKey = `d${d.day}-am`, prepKey = `d${d.day}-prep`, pmKey = `d${d.day}-pm`;
       const amDone = !!state.done[amKey], prepDone = !!state.done[prepKey], pmDone = !!state.done[pmKey];
+
+      const isACT = d.prepType === "ACT";
+      const prepLinks = isACT
+        ? `<a href="https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F3ECE1] text-[#2C1E16] hover:bg-[#E4D7C8]">Free ACT Prep ↗</a>`
+        : `<a href="https://www.khanacademy.org/test-prep/digital-sat" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F3ECE1] text-[#2C1E16] hover:bg-[#E4D7C8]">Khan Academy SAT ↗</a>
+           <a href="https://satsuite.collegeboard.org/digital/digital-practice-preparation" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F3ECE1] text-[#2C1E16] hover:bg-[#E4D7C8]">College Board SAT ↗</a>`;
+
+      const unit3Html = d.unit3 && d.unit3.length ? `
+        <div class="pt-3 border-t border-[#E4D7C8] space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wide text-[#5E8268]">Unit 3 Checklist (Mrs. Sindel)</div>
+          ${d.unit3.map((item, idx) => {
+            const k = `d${d.day}-u3-${idx}`;
+            const checked = !!state.items[k];
+            return `
+              <label class="flex items-start gap-2 text-sm cursor-pointer ${checked ? "line-through text-[#6E5849]" : "text-[#2C1E16]"}">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleItem('${k}')" class="mt-1 accent-[#5E8268]">
+                <span>${item}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>` : "";
 
       const ixlHtml = d.ixl.length ? `
         <div class="pt-3 border-t border-[#E4D7C8] space-y-1.5">
@@ -307,16 +418,12 @@
 
         <section class="rounded-2xl p-5 border ${prepDone ? "bg-[#EBF2ED] border-[#5E8268]/40" : "bg-[#FFFDF9] border-[#E4D7C8]"} shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wide text-[#A85D34]">ACT &amp; SAT Prep</span>
+            <span class="text-xs font-bold uppercase tracking-wide ${isACT ? "text-[#5E8268]" : "text-[#A85D34]"}">${d.prepType} Prep (Alternating)</span>
             <button onclick="toggleDone('${prepKey}')" class="px-3 py-1 rounded-lg text-xs font-bold ${prepDone ? "bg-[#5E8268] text-white" : "bg-[#F3ECE1] text-[#2C1E16]"}">${prepDone ? "✓ Done" : "Mark Done"}</button>
           </div>
-          <h2 class="text-lg font-bold">${d.actSatTitle}</h2>
-          <ul class="list-disc list-inside text-sm text-[#6E5849] space-y-1">${d.actSatTasks.map(t => `<li>${t}</li>`).join("")}</ul>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <a href="https://www.khanacademy.org/test-prep/digital-sat" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F3ECE1] text-[#2C1E16] hover:bg-[#E4D7C8]">Khan Academy SAT ↗</a>
-            <a href="https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F3ECE1] text-[#2C1E16] hover:bg-[#E4D7C8]">Free ACT Prep ↗</a>
-            <a href="https://satsuite.collegeboard.org/digital/digital-practice-preparation" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F3ECE1] text-[#2C1E16] hover:bg-[#E4D7C8]">College Board SAT ↗</a>
-          </div>
+          <h2 class="text-lg font-bold">${d.prepTitle}</h2>
+          <ul class="list-disc list-inside text-sm text-[#6E5849] space-y-1">${d.prepTasks.map(t => `<li>${t}</li>`).join("")}</ul>
+          <div class="flex flex-wrap gap-2 pt-1">${prepLinks}</div>
         </section>
 
         <section class="rounded-2xl p-5 border ${pmDone ? "bg-[#EBF2ED] border-[#5E8268]/40" : "bg-[#FFFDF9] border-[#E4D7C8]"} shadow-sm space-y-3">
@@ -328,6 +435,7 @@
           <a href="${d.pmLink.url}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-2 rounded-xl text-xs font-bold bg-[#EBF2ED] text-[#5E8268] border border-[#5E8268]/30 hover:bg-[#5E8268] hover:text-white transition-colors">
             Open ${d.pmLink.label} ↗
           </a>
+          ${unit3Html}
           ${ixlHtml}
         </section>
       `;
